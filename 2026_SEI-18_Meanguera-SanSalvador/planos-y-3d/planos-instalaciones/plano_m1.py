@@ -220,7 +220,7 @@ ax2.text(0.012, 0.83, "NOTAS GENERALES", fontsize=8.5, fontweight="bold", transf
 notes = ["Geometría del inmueble según el plano del Módulo 1 (puertas P1–P3, ventanas V1–V6, muro interior). Medidas estimadas: confirmar en obra.",
          "Huellas de equipos aproximadas, según fichas técnicas ofertadas; la ubicación final se acordará con el Administrador de Contrato.",
          "Se mantienen libres el barrido de las puertas P1, P2 y P3 y el paso entre zonas junto al extremo del muro interior.",
-         "Circuitos dedicados: molinos pulverizadores, prensas de aceite, A/C y cámara de refrigeración (ver Propuesta Técnica, sección 2.3)."]
+         "Circuitos dedicados: molinos pulverizadores, prensas de aceite, melanger, atemperadora, A/C y cámara (ver Propuesta Técnica, sección 2.3)."]
 for i, t in enumerate(notes):
     ax2.text(0.012, 0.66 - 0.155 * i, "• " + t, fontsize=7.2, transform=ax2.transAxes, va="top")
 # escala gráfica (en coordenadas del plano: misma escala que el dibujo)

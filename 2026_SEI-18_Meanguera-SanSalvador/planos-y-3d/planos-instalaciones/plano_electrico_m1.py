@@ -9,30 +9,30 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "plano_electrico_m1.png"
 # muro: L=Pared 4, T=Pared 1, B=Pared 3, R=Pared 2, IA=muro interior lado Zona A, IB=muro interior lado Zona B, F=piso
 OUTLETS = [
     ("C1", 2.30, H, "B", "110", True, 1.10, "5"), ("C2", 2.90, H, "B", "110", True, 1.10, "5"),
-    ("C3", 1.05, H, "B", "110/220", True, 0.60, "4"), ("C4", 1.65, H, "B", "110/220", True, 0.60, "4"),
+    ("C3", 1.05, H, "B", "110", True, 0.60, "4"), ("C4", 1.65, H, "B", "110", True, 0.60, "4"),
     ("C5", 0, 3.05, "L", "110", False, 1.10, "3"), ("C5", 0, 3.65, "L", "110", False, 1.10, "3"),
     ("C6", IW_X0, 2.20, "IA", "110", False, 0.40, "7"), ("C6", IW_X0, 2.97, "IA", "110", False, 0.40, "6"),
     ("C7", IW_X0, 1.68, "IA", "110", False, 1.10, "1"),
     ("C8", IW_X1, 3.30, "IB", "110", True, 0.40, "10"),
     ("C9", 6.55, 0, "T", "220", True, 2.20, "19"),
-    ("C10", 6.35, 2.00, "F", "220", False, 0.00, "13"),
-    ("C11", 5.92, 0, "T", "220", False, 1.10, "15"),
+    ("C10", 6.35, 2.00, "F", "220", True, 0.00, "13"),
+    ("C11", 5.92, 0, "T", "220", True, 1.10, "15"),
     ("C12", 4.65, H, "B", "110", False, 1.10, "11"), ("C12", 5.00, H, "B", "110", False, 1.10, "11"), ("C12", 5.35, H, "B", "110", False, 1.10, "11"),
     ("C13", 3.90, H, "B", "110", False, 0.40, "9"), ("C13", 5.70, H, "B", "110", False, 0.40, "18"),
 ]
 TD = (3.00, 0.0)  # tablero propuesto en Pared 1, junto al paso entre zonas
 CIRCUITS = [  # circuito, equipos, voltaje, potencia, tipo, tomas
-    ("C1", "Molino pulverizador 1 (5)", "110 V", "5,000 W*", "Dedicado", "1 · h 1.10 m"),
-    ("C2", "Molino pulverizador 2 (5)", "110 V", "5,000 W*", "Dedicado", "1 · h 1.10 m"),
-    ("C3", "Prensa de aceite 1 (4)", "110 o 220 V", "1,150–3,000 W", "Dedicado", "1 · h 0.60 m"),
-    ("C4", "Prensa de aceite 2 (4)", "110 o 220 V", "1,150–3,000 W", "Dedicado", "1 · h 0.60 m"),
+    ("C1", "Molino pulverizador 1 (5)", "110 V", "4,000 W", "Dedicado", "1 · h 1.10 m"),
+    ("C2", "Molino pulverizador 2 (5)", "110 V", "4,000 W", "Dedicado", "1 · h 1.10 m"),
+    ("C3", "Prensa de aceite 1 (4)", "110 V", "1,500 W máx.", "Dedicado", "1 · h 0.60 m"),
+    ("C4", "Prensa de aceite 2 (4)", "110 V", "1,500 W máx.", "Dedicado", "1 · h 0.60 m"),
     ("C5", "Derretidoras (3)", "110 V", "2 × 500 W", "Compartido", "2 · h 1.10 m"),
     ("C6", "Mezcladora (7) y zaranda (6)", "110 V", "Según placa + 180 W", "Compartido", "2 · h 0.40 m"),
     ("C7", "Báscula (1), uso general", "110 V", "Bajo consumo", "General", "1 · h 1.10 m"),
     ("C8", "Cámara 764 L (10)", "110 V", "Según placa", "Dedicado", "1 · h 0.40 m"),
     ("C9", "A/C 36,000 BTU (19)", "220 V", "Según placa", "Dedicado", "Desconectador · h 2.20 m"),
-    ("C10", "Melanger (13)", "220 V", "0.5 HP", "Individual", "1 · caja de piso"),
-    ("C11", "Atemperadora SAGA5 (15)", "220 V", "1,000 W (230 V)", "Individual", "1 · h 1.10 m"),
+    ("C10", "Melanger (13)", "220 V", "0.5 HP", "Dedicado", "1 · caja de piso"),
+    ("C11", "Atemperadora SAGA5 (15)", "220 V", "1,000 W (230 V)", "Dedicado", "1 · h 1.10 m"),
     ("C12", "Mesa de empaque (11)", "110 V", "1,000 W + etiq.", "Compartido", "3 · h 1.10 m"),
     ("C13", "Dosificadora (9), báscula (18)", "110 V", "200 W + bajo cons.", "Compartido", "2 · h 0.40 m"),
 ]
@@ -89,9 +89,9 @@ for c, eq, v, p, t, tomas in CIRCUITS:
     fig.text(lx + 0.035, y, eqs, fontsize=7.0)
     fig.text(lx + 0.035, y - 0.0115, tomas, fontsize=6.2, color="#555")
     fig.text(lx + 0.165, y, v, fontsize=7.0)
-    fig.text(lx + 0.212, y, p, fontsize=6.8, bbox=dict(boxstyle="square,pad=0.15", fc="#FFF200", ec="none") if "5,000" in p else None)
+    fig.text(lx + 0.212, y, p, fontsize=6.8)
     fig.text(lx + 0.29, y, t, fontsize=7.0, color=CDED if t == "Dedicado" else "#333")
-fig.text(lx, y - 0.03, "Mesa 11: selladora (600 W), envasadora al vacío (400 W) y etiquetadora térmica.\n* Potencia declarada por el proveedor; verificar en placa (a 110 V equivaldría a ~45 A).\nPrensas: 1,150 W nominal, 3,000 W máximo.", fontsize=6.6, color="#444", va="top")
+fig.text(lx, y - 0.03, "Mesa 11: selladora (600 W), envasadora al vacío (400 W) y etiquetadora térmica.\nMolinos: 4,000 W a 110 V equivalen a ~36 A por equipo; dimensionar C1 y C2 para esa carga.", fontsize=6.6, color="#444", va="top")
 
 # Simbología
 sy = 0.37
@@ -103,8 +103,8 @@ def s110(a):
     a.add_patch(Circle((0, 0), 0.6, facecolor=C110, edgecolor="#222", lw=1)); [a.add_line(Line2D([d, d], [-0.25, 0.25], color="#222", lw=1.2)) for d in (-0.18, 0.18)]
 sym(sy - 0.03, s110, "Tomacorriente doble 110 V con tierra")
 sym(sy - 0.058, lambda a: a.add_patch(Circle((0, 0), 0.6, facecolor=C220, edgecolor="#222", lw=1)), "Tomacorriente 220 V con tierra")
-sym(sy - 0.086, lambda a: a.add_patch(Circle((0, 0), 0.6, facecolor="#F8C471", edgecolor="#222", lw=1)), "Tomacorriente 110 o 220 V (prensas)")
-sym(sy - 0.114, lambda a: (a.add_patch(Circle((0, 0), 0.85, facecolor="none", edgecolor=CDED, lw=2)), a.add_patch(Circle((0, 0), 0.55, facecolor=C110, edgecolor="#222"))), "Circuito dedicado (un solo equipo)")
+sym(sy - 0.086, lambda a: (a.add_patch(Circle((0, 0), 0.85, facecolor="none", edgecolor=CDED, lw=2)), a.add_patch(Circle((0, 0), 0.55, facecolor=C220, edgecolor="#222"))), "Circuito dedicado 220 V")
+sym(sy - 0.114, lambda a: (a.add_patch(Circle((0, 0), 0.85, facecolor="none", edgecolor=CDED, lw=2)), a.add_patch(Circle((0, 0), 0.55, facecolor=C110, edgecolor="#222"))), "Circuito dedicado 110 V")
 sym(sy - 0.142, lambda a: (a.add_patch(Rectangle((-0.8, -0.8), 1.6, 1.6, facecolor="#FDEBD0", edgecolor="#333")), a.add_patch(Circle((0, 0), 0.45, facecolor=C220, edgecolor="#222"))), "Tomacorriente en caja de piso con tapa")
 sym(sy - 0.170, lambda a: a.add_patch(Rectangle((-0.9, -0.35), 1.8, 0.7, color="#1B2631")), "Tablero de distribución (TD)")
 sym(sy - 0.198, lambda a: a.add_patch(Rectangle((-0.9, -0.5), 1.8, 1.0, facecolor="#F1F1F1", edgecolor="#9A9A9A")), "Equipo (número del plano de distribución)")
@@ -124,7 +124,7 @@ ax2.text(0.012, 0.88, "NOTAS", fontsize=8.5, fontweight="bold", transform=ax2.tr
 notes = ["Adecuación eléctrica del inmueble (acometida, tablero, circuitos y tomacorrientes) a cargo del MINDEL; NUYAAK verifica y acomoda el requerimiento de energía de cada equipo y lo conecta.",
          "Todos los tomacorrientes con polo a tierra; ninguno a menos de 0.60 m de un punto de agua. A/C: circuito 220 V dedicado con desconectador, pase de muro y base para la unidad exterior (UC).",
          "Calibre de conductores y protecciones definidos por el electricista según la potencia de placa de cada equipo (Especificaciones Técnicas: verificación y acomodación del requerimiento de energía).",
-                  "Acometida (AE) y tablero (TD) propuestos. Molinos: verificar en placa la potencia de 5,000 W (resaltada) antes de dimensionar C1 y C2. Posiciones finales en obra con el Administrador de Contrato."]
+                  "Acometida (AE) y tablero (TD) propuestos. Posiciones finales en obra con el Administrador de Contrato."]
 for i, t in enumerate(notes):
     ax2.text(0.012, 0.66 - 0.17 * i, "• " + t, fontsize=6.9, transform=ax2.transAxes, va="top")
 fig.savefig(OUT, dpi=200, facecolor="white")

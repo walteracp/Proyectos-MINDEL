@@ -48,7 +48,7 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - [ ] El Módulo 1 no incluye fregadero para utensilios: coordinar con el MINDEL un punto de lavado.
 
 ## Planos de instalaciones del Módulo 1 (02-dic-2026)
-- [ ] Verificar la potencia de los molinos pulverizadores (5,000 W declarados; ~45 A a 110 V). Resaltado y con comentario en ambos Word.
+- [x] Molinos pulverizadores: Walter fijó 4,000 W c/u (110 V, ~36 A); actualizado en plano y distribución.
 - [ ] Confirmar con el MINDEL la división del alcance: el MINDEL prepara el inmueble (acometidas, circuitos, red de agua y desagüe); NUYAAK verifica y acomoda la energía de cada equipo e instala los equipos. Comentario en la sección 2.9 del documento de distribución.
 - [ ] Figuras 6 y 7 (documento de distribución): AE, TD, AP, CR y la unidad exterior del A/C son ubicaciones propuestas.
 
