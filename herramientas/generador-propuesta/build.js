@@ -4,7 +4,7 @@ const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, Header, Footer,
   AlignmentType, HeadingLevel, WidthType, BorderStyle, ShadingType, PageNumber, PageBreak,
   TableOfContents, LevelFormat, VerticalAlign, TabStopType, HorizontalPositionRelativeFrom,
-  VerticalPositionRelativeFrom, HorizontalPositionAlign, VerticalPositionAlign, TextWrappingType, PositionalTab, PositionalTabAlignment, PositionalTabRelativeTo, PositionalTabLeader,
+  VerticalPositionRelativeFrom, HorizontalPositionAlign, VerticalPositionAlign, TextWrappingType, CommentRangeStart, CommentRangeEnd, CommentReference, PositionalTab, PositionalTabAlignment, PositionalTabRelativeTo, PositionalTabLeader,
 } = require("docx");
 const { M1, M2 } = require("./items");
 
@@ -118,7 +118,6 @@ function firma(extra = []) {
     new Paragraph({ children: [new TextRun("Representante Legal")], alignment: AlignmentType.CENTER, spacing: { after: 0 } }),
     new Paragraph({ children: [new TextRun(EMPRESA)], alignment: AlignmentType.CENTER, spacing: { after: 0 } }),
     ...extra,
-    new Paragraph({ children: [new TextRun({ text: "(Firma y sello)", italics: true, size: 18, color: "7F7F7F" })], alignment: AlignmentType.CENTER, spacing: { after: 120 } }),
   ];
 }
 const formTitle = (t) => (TOC.push([1, t]), new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(t)], pageBreakBefore: true, alignment: AlignmentType.CENTER }));
@@ -191,10 +190,10 @@ C.push(
   H1("1. INTRODUCCIÓN Y CONTEXTO DEL PROYECTO"),
   P(`**${EMPRESA}** (${EMP_CORTA}), inscrita en el Registro de Comercio bajo la Matrícula de Empresa No. ${MATRICULA}, tiene como actividad económica principal la **venta al por mayor de maquinaria, equipo, accesorios y partes para la industria de la alimentación**.`),
   H2("1.1 Contexto"),
-  P("En concordancia con la Política de Desarrollo de la Cadena de Cacao de El Salvador, el MINDEL implementa desde 2025 un programa de reforestación productiva con cacao de alto valor en Chalatenango, San Miguel y Morazán, orientado a generar empleo, aumentar el abastecimiento de cacao e impulsar el valor agregado desde el gobierno local. La agregación de valor a los derivados del cacao —chocolate, manteca y cocoa en polvo— permite diversificar la producción, elevar los márgenes de comercialización y posicionar la identidad territorial y los atributos de calidad del cacao salvadoreño."),
+  P("En concordancia con la Política de Desarrollo de la Cadena de Cacao de El Salvador, el MINDEL implementa desde 2025 un programa de reforestación productiva con cacao de alto valor en Chalatenango, San Miguel y Morazán, orientado a generar empleo, aumentar el abastecimiento de cacao e impulsar el valor agregado desde el gobierno local. La agregación de valor a los derivados del cacao, chocolate, manteca y cocoa en polvo permite diversificar la producción, elevar los márgenes de comercialización y posicionar la identidad territorial y los atributos de calidad del cacao salvadoreño."),
   P("Las etapas de derretido, refinado, conchado, atemperado, moldeado, enfriamiento, envasado y conservación determinan atributos como textura, brillo, estabilidad polimórfica, perfil sensorial y vida útil. Por ello, la dotación de equipos apropiados es determinante para asegurar procesos eficientes, inocuos y sostenibles."),
   H2("1.2 Objetivo de la propuesta"),
-  P("Suministrar, instalar, poner en marcha y dejar funcionando dos módulos complementarios, con capacitación y soporte posterior a la adquisición:"),
+  new Paragraph({ children: [new CommentRangeStart(1), new TextRun("Suministrar, instalar, poner en marcha y dejar funcionando dos módulos complementarios, con capacitación y soporte posterior a la adquisición:"), new CommentRangeEnd(1), new TextRun({ children: [new CommentReference(1)] })], alignment: AlignmentType.JUSTIFIED, spacing: { after: 120, line: 276 } }),
   B("**Módulo 1 – Meanguera, Morazán Norte:** módulo postcosecha y de transformación orientado a la producción de **manteca de cacao** y **cocoa en polvo** (variantes Tradicional, Mocca y Chai), y al refinado y atemperado de chocolate de calidad comercial."),
   B("**Módulo 2 – Edificio MINDEL, San Salvador:** módulo de transformación de chocolate para **formación práctica, producción demostrativa, eventos promocionales y comercialización** de productos derivados del cacao, como modelo de negocio que promueva emprendimientos."),
   H2("1.3 Resumen del alcance"),
@@ -473,147 +472,9 @@ C.push(H1("11. FORMULARIOS"), P("Se presentan a continuación los formularios re
   B("F4 – Declaración Jurada de Autorización de Pago (con copias de NIT, tarjeta de IVA y DUI)."), B("F5 – Declaración Jurada de Cumplimiento Legal y Financiero (certificada por notario)."),
   B("F7 – Exención de Presentación de Documentos Legales y/o Solvencias."), B("Anexo 1 – Justificación del Anticipo."));
 
-// F1
-C.push(
-  formTitle("F1. Formulario de Presentación de la Propuesta Técnica"),
-  P("El abajo firmante, declaro que:"),
-  P(`He leído y examinado el Documento de Solicitud de Propuestas No. **${PROC}** para la contratación de: “${TITULO}” y no tengo reserva con respecto a la(s) Enmienda(s) No.: [[COMPLETAR: número y fecha de cada enmienda o adenda, o “ninguna”]].`),
-  P("(a) Ofrezco proporcionar lo acordado conforme al Documento de Solicitud de Propuesta y al cumplimiento del literal “J” sobre las ESPECIFICACIONES TÉCNICAS Y CONDICIONES DE LA PROPUESTA de la Sección II – Condiciones Especiales de la Contratación, forma y lugar de entrega especificados en este."),
-  P("(b) El detalle de la propuesta es:"),
-  table([1300, 5040, 1300, 2200], [
-    ["ÍTEM / LOTE", "DESCRIPCIÓN DEL ENTREGABLE", "CANTIDAD", "PLAZO DE ENTREGA"],
-    ["1", `“${TITULO}”. Módulo 1: Morazán Norte, Meanguera. Módulo 2: San Salvador, San Jacinto, Edificio MINDEL.`, "1 unidad (lote completo)", "60 días hábiles a partir de la Orden de Inicio"],
-  ], { header: true }),
-  P("(c) La propuesta será válida desde la fecha establecida como fecha límite para presentación de las propuestas, conforme a lo establecido en las Instrucciones a los Proponentes, y tendrá una validez de **cuarenta y cinco (45)** días calendario.", { before: 120 }),
-  P("(d) Si nuestra propuesta es aceptada, nos comprometemos a obtener y presentar la Garantía de Cumplimiento Contractual en el periodo establecido en el documento de solicitud."),
-  P("(e) Mi representada no tiene conflictos de intereses conforme a las Instrucciones a los Proponentes."),
-  P("(f) Entendemos que, de haber errores aritméticos en la propuesta, aceptamos que se corrijan."),
-  P("(g) Entendemos que esta propuesta, junto con su Notificación de Adjudicación, será vinculante entre nosotros hasta que se suscriba un documento formal."),
-  P("(h) Entendemos que ustedes aplicarán los criterios de evaluación establecidos en el documento de solicitud."),
-  P(FECHA + ".", { before: 120 }),
-  ...firma(),
-);
-
-// F2
-const f2rows = [["N°", "Especificaciones técnicas requeridas del servicio", "Cant", "Especificaciones técnicas ofertadas del servicio"]];
-const f2mod = (label, items) => {
-  f2rows.push([{ c: `**${label}**`, o: { span: 4, fill: LIGHT } }]);
-  items.forEach((it) => f2rows.push([
-    { c: String(it.n), o: { align: AlignmentType.CENTER, size: 17 } },
-    { c: it.req, o: { size: 16 } },
-    { c: String(it.qty), o: { align: AlignmentType.CENTER, size: 17 } },
-    { c: [`**${it.name}**`, `Marca / línea: ${it.brand}. Cantidad: ${it.qty}.`, ...it.of.map((t) => "• " + t), "**CUMPLE**"], o: { size: 16 } },
-  ]));
-};
-f2mod("Módulo 1: Morazán Norte, Meanguera", M1);
-f2mod("Módulo 2: San Salvador, San Jacinto, Edificio MINDEL", M2);
-f2rows.push([{ c: "**Instalación completa de los módulos**", o: { span: 4, fill: LIGHT } }]);
-f2rows.push(["", { c: "Verificación y acomodación del requerimiento de energía según el equipo específico a proveer.", o: { size: 16 } }, "", { c: "Se verifican tableros y tomacorrientes 110/220 V en ambos módulos y se acomodan circuitos según voltaje y potencia de cada equipo, con circuitos dedicados para molinos pulverizadores, prensas, aire acondicionado, cámara de refrigeración y liofilizadora (secciones 2.3 y 5.1). **CUMPLE**", o: { size: 16 } }]);
-f2rows.push(["", { c: "Entrenamiento en el uso y manejo de los equipos adquiridos, según los manuales a entregar.", o: { size: 16 } }, "", { c: "Dos jornadas teórico-prácticas por módulo (16 horas por módulo, hasta 15 participantes) impartidas por especialista en chocolatería, con entrega de manuales de uso; soporte en línea, por teléfono y presencial (sección 8). **CUMPLE**", o: { size: 16 } }]);
-f2rows.push(["", { c: "Visita de inspección del área a equipar (no obligatoria). De no hacerlo, los ofertantes no podrán alegar desconocimiento de las características del lugar.", o: { size: 16 } }, "", { c: "NUYAAK acepta las condiciones de los sitios y asume la responsabilidad de las características del lugar para la instalación. **ACEPTADO**", o: { size: 16 } }]);
-f2rows.push(["", { c: "Cada módulo deberá estar debidamente identificado con un rótulo (MINDEL proporcionará el arte). Medidas de 150 cm de ancho por 75 cm de alto.", o: { size: 16 } }, "2", { c: "Un rótulo de 150 cm x 75 cm por módulo, con el arte proporcionado por el MINDEL, instalado en lugar visible. **CUMPLE**", o: { size: 16 } }]);
-C.push(
-  formTitle("F2. Formulario de Cumplimiento de Especificaciones Técnicas"),
-  P(`Lugar y fecha de firma: ${FECHA}.`, { align: AlignmentType.RIGHT }),
-  P("Estimados Señores:", { after: 0 }), P("**MINISTERIO DE DESARROLLO LOCAL**"),
-  P(`Referencia del proceso de compra No. **${PROC}** denominado: “${TITULO}”.`),
-  P(`Yo, **${REP}**, de [[COMPLETAR: edad]] años de edad, Ingeniera en Gestión Ambiental, del domicilio de San Salvador, departamento de San Salvador, con Documento Único de Identidad y Número de Identificación Tributaria homologado 05036091-3, actuando en calidad de Representante Legal de la Sociedad **${EMP_CORTA}**, de nacionalidad salvadoreña, del domicilio de San Salvador, departamento de San Salvador, con Número de Identificación Tributaria ${NIT}; en la calidad en que comparezco atentamente MANIFIESTO: Que con el objeto de participar en el proceso de compra por SUBASTA INVERSA Número ${PROC} denominado “${TITULO}”, en nombre de mi representada presentamos detalle de lo solicitado:`),
-  P("**Cumplimiento de Especificaciones Técnicas y Condiciones Solicitadas**", { align: AlignmentType.CENTER }),
-  table([480, 3640, 680, 5040], f2rows, { header: true, cantSplit: true }),
-  spacer(120),
-  P("**CONDICIONES DE LA OFERTA:**", { keepNext: true }),
-  P(`**PLAZO DE EJECUCIÓN:** ${PLAZO} a partir de la fecha establecida en la Orden de Inicio.`, { keepNext: true }),
-  P("**VALIDEZ DE LA OFERTA:** CUARENTA Y CINCO (45) DÍAS CALENDARIO contados a partir de la fecha de presentación de la oferta.", { keepNext: true }),
-  P(`**MONTO TOTAL OFERTADO (IVA INCLUIDO):** ${money(TOTAL)}`, { keepNext: true }),
-  ...firma(),
-);
-
-// F3
-C.push(
-  formTitle("F3. Formulario para la Identificación del Proponente"),
-  table([600, 4000, 5240], [
-    ["N°", "Concepto", "Información"],
-    ["1", "Nombre del oferente", EMP_CORTA],
-    ["2", "Tipo de empresa (indique clase)", "Sociedad por Acciones Simplificada de Capital Variable (S.A.S. de C.V.)"],
-    ["3", "Clasificación del oferente", "Micro empresa (  )   Pequeña empresa ( X )   Mediana empresa (  )   Gran empresa (  )"],
-    ["4", "Fecha de establecimiento / creación de la sociedad", "20 de marzo de 2025"],
-    ["5", "Dirección", "29 Avenida Norte #1130, Colonia Buenos Aires, Distrito de San Salvador, Municipio de San Salvador Centro, San Salvador"],
-    ["6", "Teléfonos", TEL],
-    ["7", "Nombre del Representante Legal", REP.toUpperCase()],
-    ["8", "No. de documento del Representante Legal (DUI)", "DUI 05036091-3"],
-    ["9", "No. NIT del Representante Legal", "05036091-3"],
-    ["10", "No. NIT de la Sociedad", NIT],
-    ["11", "Nombre de la persona de contacto", CONTACTO.toUpperCase()],
-    ["12", "Teléfonos", `${TEL}, ${TEL2}`],
-    ["13", "Correo electrónico (para recibir notificaciones)", EMAIL],
-  ], { header: true }),
-  ...firma(),
-);
-
-// F4
-C.push(
-  formTitle("F4. Formulario de Declaración Jurada de Autorización de Pago"),
-  P("**AUTORIZACIÓN DE PAGO**", { align: AlignmentType.CENTER }),
-  P("Pago por transferencia nacional, la cuenta a declarar es la siguiente:"),
-  table([3000, 2400, 1100, 1100, 2240], [
-    ["Nombre de la cuenta", "Número de cuenta", "Corriente", "De ahorro", "Nombre del banco"],
-    ["NUYAAK SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE", "023-301-00-005670-9", { c: "X", o: { align: AlignmentType.CENTER } }, "", "Banco Cuscatlán de El Salvador, S.A."],
-  ], { header: true }),
-  P("Pago por transferencia internacional: **No aplica.**", { before: 160 }),
-  P("Pagos por cheque NO NEGOCIABLE, nombre de la entidad jurídica a quien se emitirá el cheque:"),
-  table([CW], [["NUYAAK SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE"]]),
-  P("**Anexos:**", { before: 160 }),
-  B("Copia simple del NIT de la Sociedad."), B("Copia simple de la Tarjeta de IVA de la Sociedad."), B("Copia simple del DUI del Representante Legal."),
-  ...firma(),
-);
-
-// F5
-const F5 = [
-  `En la ciudad de San Salvador, a las [[hora]] horas del día [[día]] de diciembre de dos mil veintiséis. Ante mí, [[nombre del Notario]], Notario, del domicilio de [[domicilio del Notario]], comparece **${REP.toUpperCase()}**, de [[edad en letras]] años de edad, Ingeniera en Gestión Ambiental, del domicilio de San Salvador, departamento de San Salvador, a quien no conozco pero identifico por medio de su Documento Único de Identidad y Número de Identificación Tributaria homologado cero cinco cero tres seis cero nueve uno – tres; quien actúa en su calidad de Representante Legal de **NUYAAK, SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE**, que se abrevia NUYAAK, S.A.S. DE C.V., del domicilio de San Salvador Centro, departamento de San Salvador, con Número de Identificación Tributaria ${NIT}; personería que más adelante relacionaré, por lo que, en el carácter en que actúa ME DICE: Que la información proporcionada en el proceso de compra por SUBASTA ELECTRÓNICA INVERSA, con número **${PROC}** para la contratación de “${TITULO}”, es la expresión de la verdad, por lo que asume la responsabilidad legal correspondiente; y en el carácter en que comparece BAJO JURAMENTO DECLARA:`,
-  "I) Que en nombre de su representada confirma que ENTIENDE Y ACEPTA PLENAMENTE el contenido del Documento de Solicitud de la SUBASTA ELECTRÓNICA INVERSA, aclaraciones, adendas y/o enmiendas si las hubieran y demás documentos generados relacionados con la misma y se obliga a cumplir fielmente los requisitos exigidos en dichos documentos, entendiendo y comprendiendo su texto. En caso de ser adjudicado se obliga a continuar respetando los documentos antes descritos y los que se deriven de la adjudicación y contratación. Asimismo, declara que su oferta se ajusta fielmente a ellos y por lo tanto el contenido de la oferta y los documentos que la componen, no adolecen de falsedad material o ideológica, ya que la información proporcionada en la oferta presentada, es la expresión de la verdad, por lo que asume la responsabilidad legal correspondiente.",
-  "II) Que su representada se SOMETE AL PROCESO DE SELECCIÓN y por tanto acepta el plazo, la forma y trámite del pago y demás términos y condiciones establecidos en la misma.",
-  "III) Que su representada NO SE ENCUENTRA INCAPACITADA A PARTICIPAR según lo establecido en el artículo veinticuatro de la Ley de Compras Públicas en el proceso de compra, por lo que su representada no se encuentra en ninguna de las siguientes circunstancias: a) Haber sido condenado anteriormente mediante sentencia firme por delitos contra la hacienda pública, corrupción, cohecho activo, tráfico de influencias y los contemplados en la Ley Contra el Lavado de Dinero y de Activos; mientras no hayan sido habilitados en sus derechos por la comisión de esos ilícitos; b) Haber sido declarado en estado de suspensión de pagos de sus obligaciones o declarado en quiebra o concurso de acreedores, siempre que no esté rehabilitado; c) Haberse extinguido por parte de cualquier institución de la Administración Pública, incluyendo la Dirección Nacional de Obras Municipales, mediante caducidad por causa imputable al contratista, un contrato celebrado u orden de compra durante los últimos cinco años contados a partir de la referida extinción; d) Estar insolvente en el cumplimiento de las obligaciones fiscales, municipales, previsionales y de seguridad social; e) Haber incurrido en falsedad material o ideológica al proporcionar la información requerida de acuerdo a esta Ley; f) Ser persona jurídica extranjera y no estar legalmente constituida de conformidad con las normas de su propio país, o no haber cumplido con las disposiciones de la legislación nacional aplicables para su ejercicio o funcionamiento; g) Encontrarse inhabilitado en el Registro de Sanciones publicado en el Sistema Integrado de Compras Públicas como se describe en el artículo ciento ochenta y uno de la Ley de Compras Públicas.",
-  "IV) Que no incurre en ninguno de los siguientes impedimentos para ofertar y contratar establecidos en el artículo veinticinco de la Ley de Compras Públicas: a) Que sean funcionarios públicos de elección popular o de segundo grado, ya sea electos, nombrados o designados en dicho cargo, directores, titulares o miembros de consejos directivos, juntas de gobiernos o cuerpos colegiados de instituciones oficiales autónomas o miembros de juntas directivas de las sociedades donde tenga participación el Estado, así como aquellos servidores públicos que manejen fondos e información confidencial; así como las personas jurídicas en las que las personas indicadas en este literal, ostenten la calidad de propietarios, socios, accionistas, administradores, gerentes, directivos, directores, concejales o representantes legales, en cualquier institución de la administración pública; b) Que sean empleados públicos tales como jefaturas, asesores, gerentes, y demás con poder de decisión o cargo de confianza, ni las personas jurídicas en las que aquellos ostenten la calidad de propietarios, socios, accionistas, administradores, gerentes, directivos, directores, concejales o representantes legales o en las que exista cualquier vínculo de interés con dichos servidores públicos, en cualquier institución de la administración pública; c) Que sean el cónyuge o conviviente, y las personas que tuvieren vínculo de parentesco hasta el segundo grado de afinidad y cuarto de consanguinidad, con los funcionarios y empleados públicos comprendidos en los literales a) y b) antes descritos, no podrán ofertar en ninguna institución, tampoco las personas jurídicas en las que aquellos ostenten la calidad de propietarios, socios, accionistas, administradores, gerentes, directivos, directores, concejales o representantes legales; d) Ser empleados o servidores públicos que ostenten cargos no comprendidos a los que se refiere el literal b), no podrán ofertar en su misma institución, ni el cónyuge o conviviente, ni las personas que tuvieren vínculo de parentesco hasta el segundo grado de afinidad y cuarto de consanguinidad, ni las personas jurídicas en las que ostenten la calidad de propietarios, socios, accionistas, administradores, gerentes, directivos, directores, concejales o representantes legales; e) Que sean de las personas naturales o jurídicas que, en relación con procesos de contratación, hayan sido sancionadas judicial o administrativamente, inhabilitados o incapacitados por la extinción contractual por caducidad por cualquier institución de la administración pública, por el plazo que dure la sanción, inhabilitación o incapacidad. Que no están impedidos para contratar con las instituciones públicas, ni ser de las personas naturales o jurídicas que se encuentren en la lista de individuos o entidades asociadas o que pertenecen a organizaciones terroristas, elaboradas por una autoridad nacional o extranjera vinculante para el Estado salvadoreño; o quien haya sido sometido a proceso o condena por cometer actos de terrorismo; lo anterior será conforme a lo establecido en la Ley Contra el Lavado de Dinero y de Activos; f) Ser de las personas naturales o jurídicas que hayan tenido relación de control por administración o propiedad, con las personas a las que se refiere el literal anterior al momento de su incumplimiento, o que conformen posterior a la imposición de la sanción o extinción por caducidad, una persona jurídica en la cual ellos tengan la calidad de representante legal, socio, accionista o cualquier otro vínculo, esta última persona jurídica también estará impedida para ofertar o contratar con toda la administración pública. Que entiende que los impedimentos anteriores se extienden también a las subcontrataciones. Que entiende además que las restricciones previstas para las personas jurídicas antes establecidas no serán aplicables en los casos que el Estado sea el accionista o cuando la participación de los socios o accionistas particulares antes establecidos, no exceda del cero punto cero cinco por ciento (0.05%). Que además entiende que tampoco serán aplicables a las personas jurídicas, en las que la Dirección Nacional de Obras Municipales participe como accionista.",
-  "V) Que en caso de resultar adjudicada, tiene la capacidad para contratar y cumplir con las obligaciones que se deriven de este proceso de contratación, especialmente a suministrar el bien, servicio u obra cumpliendo con las especificaciones técnicas requeridas que se pacten en el contrato u orden de compra respectiva; en caso contrario se comprobare por la Institución Contratante incumplimiento contractual; reconoce y acepta que la institución iniciará el procedimiento sancionatorio que corresponda, a fin de imponer las sanciones a particulares definidas en el Capítulo II del Título X de la Ley de Compras Públicas.",
-  "VI) Que NUYAAK SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE no ha constituido acuerdos anticompetitivos con uno, varios o todos los demás ofertantes que participan en el presente proceso, que constituyan violación al Literal c) del Artículo Veinticinco de la Ley de Competencia; que tampoco incurre en ninguna de las prohibiciones del artículo veintiséis de la Ley de Compras Públicas relativa a prácticas anticompetitivas.",
-  "VII) Que en nombre de su representada denominada NUYAAK SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE declara que no emplea a niñas, niños y adolescentes por debajo de la edad mínima de admisión al empleo y se cumple con la normativa que prohíbe el trabajo infantil y de protección de la persona adolescente trabajadora.",
-  "VIII) CUMPLIMIENTO DE LA POLÍTICA ANTISOBORNO. Que, en nombre de mi representada declaro dar cumplimiento a la POLÍTICA ANTISOBORNO DEL MINDEL, por medio de la cual se afirma el compromiso en desarrollar las medidas necesarias para prevenir, detectar y reaccionar ante actos relacionados con el soborno, y fomentar la cultura de cumplimiento de la normativa antisoborno aplicable. Que el MINDEL ha declarado CERO TOLERANCIA ANTE CUALQUIER MODALIDAD DE SOBORNO, en la interacción con socios de negocios, partes interesadas en el marco de la gestión institucional, con estricto cumplimiento a las leyes, reglamentos, normativa nacional e internacional aplicable en materia de antisoborno. El incumplimiento a lo establecido en la política, por parte de cualquier persona sujeta a la misma tendrá como consecuencia la aplicación del régimen sancionatorio respectivo y cuando corresponda se derivará a las instancias competentes.",
-  "IX) Declara que el precio de la oferta no es producto de ningún tipo de acuerdo con otro ofertante, siendo un precio establecido individualmente por el ofertante.",
-  "X) Asimismo declaro que: a) me encuentro solvente de mis obligaciones tributarias, municipales, de seguridad social y previsional, y no poseo ninguna deuda o responsabilidad que me impida o genere problemas para cumplir mis obligaciones contractuales o de suministro; por tanto, no tengo problemas de liquidez ni de endeudamiento alguno y tengo la capacidad para ofertar. Que además en caso de resultar adjudicado/a, tengo la capacidad para contratar y cumplir con las obligaciones que se deriven de este proceso de contratación, especialmente a suministrar el bien, servicio u obra cumpliendo con las especificaciones técnicas y condiciones requeridas y que se pacten en el contrato u orden de compra respectiva; b) No tengo ningún juicio vigente contra Instituciones del Estado y tampoco tengo reclamos judiciales en mi contra por acciones incoadas en la ejecución de Garantías o Fianzas otorgadas por terceros como deudor/a solidario/a en las obligaciones que haya contraído en el ejercicio de mis actividades y c) Me comprometo a proporcionar y actualizar toda la información que la institución estime pertinente en relación a aspectos legales, financieros, técnicos o referente a la ubicación, medios de contacto, clasificación, sanciones, entre otros, en los plazos y condiciones que establezca la Ley de Compras Públicas, su reglamento y la DINAC.",
-  "XI) El compareciente me dice que la anterior declaración es verdadera y que conoce la responsabilidad en que puede incurrir por existir falsedad en la misma y por tanto autoriza a la institución contratante para que verifique la autenticidad de todos los datos contenidos en esta declaración, así como la documentación legal, técnica, administrativa y financiera o cualquier otra requerida y presentada en nombre de mi representada, a fin de comprobar que no se hubiere alterado con la intención de que NUYAAK SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE resulte favorecida con la adjudicación. Caso contrario, autoriza a la institución contratante a iniciar las acciones legales correspondientes; entre estas, rechazar la propuesta de pleno derecho, revocar la adjudicación que se hubiere otorgado y dar por terminado el contrato, en caso de que se hubiere suscrito, sin responsabilidad alguna para el MINDEL a quien exime desde ya por medio de este documento.",
-  "Yo, el o la suscrito (a) Notario doy fe de ser legítima y suficiente la personería con que actúa la compareciente en representación de NUYAAK SOCIEDAD POR ACCIONES SIMPLIFICADA DE CAPITAL VARIABLE, por haber tenido a la vista: [[RELACIONAR PERSONERÍA: Formulario de Constitución de Sociedades inscrito en el Registro de Comercio, Matrícula de Empresa No. 2025121773 (renovación vigente), NIT y Tarjeta de IVA]]. Así se expresó la compareciente en la calidad en que actúa, a quien le expliqué los efectos legales de esta Declaración Jurada que consta de [[número]] hojas útiles y que se la hube leído íntegramente en un solo acto ininterrumpido, ratifica su contenido por estar redactada conforme a su voluntad y firmamos. DOY FE.",
-];
-C.push(formTitle("F5. Declaración Jurada de Cumplimiento Legal y Financiero"), ...F5.map((t) => P(t, { run: { size: 20 }, after: 100 })), ...firma([new Paragraph({ children: [new TextRun({ text: "Firma y sello del Notario: ______________________________", size: 20 })], alignment: AlignmentType.CENTER, spacing: { before: 300 } })]));
-
-// F7
-C.push(
-  formTitle("F7. Carta de Exención de Presentación de Documentos Legales y/o Solvencias"),
-  P(`Lugar y fecha: ${FECHA}.`, { align: AlignmentType.RIGHT }),
-  P("Señores", { after: 0 }), P("**MINISTERIO DE DESARROLLO LOCAL**", { after: 0 }), P("Presente.", { after: 200 }),
-  P(`La suscrita, por este medio hago constar que para el proceso de compra con referencia número **${PROC}** denominado “${TITULO}”, entregué copias de documentos legales con las que acredito la personería con la que actúo en nombre de **${EMPRESA}**; así como solvencias de las obligaciones tributarias, de seguridad social, previsional y municipal, las que se encuentran aún vigentes. Por lo que solicito se me exonere de la presentación de esta documentación en el proceso de compra con referencia número **${PROC}** denominado “${TITULO}”, por haberse presentado anteriormente en su institución.`),
-  P("Todo lo anterior en cumplimiento a lo establecido en el Art. 99 inciso tercero de la Ley de Compras Públicas; y el principio de antiformalismo y eliminación de requisitos innecesarios regulados en los artículos 3 y 4 de la Ley de Procedimientos Administrativos."),
-  P("Sin otro particular,"),
-  ...firma([new Paragraph({ children: [new TextRun("DUI No. 05036091-3")], alignment: AlignmentType.CENTER, spacing: { after: 0 } })]),
-);
-
-// Anexo 1
-const ant = [
-  ["Compra de equipos especializados de importación: molino refinador CocoaTown Alpha 25, atemperadora CocoaTown SAGA5 y refinadora CocoaTown ABI 10", 25100, "Equipos de fabricación extranjera con pago anticipado al fabricante; son la ruta crítica del cronograma (Fase 2)."],
-  ["Flete internacional, seguro y desaduanaje de los equipos importados", ANTICIPO - 25100, "Traslado de los equipos hasta El Salvador dentro del plazo de ejecución."],
-];
-C.push(
-  formTitle("ANEXO 1. Justificación del Anticipo"),
-  P(`${FECHA}.`, { align: AlignmentType.RIGHT }),
-  P("Señores", { after: 0 }), P("**MINDEL**", { after: 0 }), P("Presente.", { after: 200 }),
-  P(`Atentamente presentamos a ustedes el listado y la justificación de las inversiones que se realizarán con el anticipo del treinta por ciento (30%) del monto contratado en el proceso **${PROC}**, referente a: “${TITULO}”.`),
-  table([4200, 1700, 3940], [
-    ["Concepto", "Monto", "Justificación"],
-    ...ant.map(([c, m, j]) => [c, { c: money(m), o: { align: AlignmentType.RIGHT } }, j]),
-    [{ c: "**TOTAL**", o: { fill: GREY } }, { c: `**${money(ANTICIPO)}**`, o: { align: AlignmentType.RIGHT, fill: GREY } }, { c: "30% del monto ofertado. Se ajustará al 30% del monto final adjudicado.", o: { fill: GREY } }],
-  ], { header: true }),
-  P("Todos los pagos realizados con estas actividades se realizarán antes de que se haga efectivo el pago de la primera estimación que presentemos a cobro. El anticipo será respaldado con la Garantía de Buena Inversión de Anticipo por el cien por ciento (100%) de su valor.", { before: 160 }),
-  ...firma(),
-);
+// ---- Formularios oficiales MINDEL (texto literal; solo se llenan los espacios) ----
+const FORMS = require("./forms")({ M1, M2, TOC, img: (k) => fs.readFileSync(path.join(A, k + ".jpg")), SIZES, CW, PROC, TITULO, money, TOTAL, ANTICIPO });
+C.push(...FORMS.children);
 
 const PAGES = fs.existsSync(__dirname + "/toc_pages.json") ? JSON.parse(fs.readFileSync(__dirname + "/toc_pages.json")) : {};
 fs.writeFileSync(__dirname + "/toc_entries.json", JSON.stringify(TOC));
@@ -628,6 +489,7 @@ const doc = new Document({
   title: "Propuesta Técnica y Económica " + PROC,
   description: TITULO,
   features: { updateFields: true },
+  comments: { children: [...FORMS.comments, { id: 1, author: "Percy Ac-Pangan", initials: "PA", date: new Date("2026-12-02T03:00:00Z"), children: [new Paragraph({ children: [new TextRun("Es necesario indicar que el MINDEL debe asegurar las mejoras en infraestructura en tiempo, que permita que nuestra empresa logre completar la instalación y puesta en marcha. De lo contrario, a la entrega de los equipos, debemos solicitar el pago complementario, porque no podemos asumir riesgo financiero para cubrir este tiempo, estamos haciendo una propuesta basada en esto, caso contrario debemos solicitar el pago, porque es un costo adicional que no está considerado en esta propuesta, esta propuesta está pensada en que las instalaciones están listas para ser utilizadas.  Buscar el lugar indicado para mencionar esto.")] })] }] },
   styles: {
     default: { document: { run: { font: FONT, size: 22 } } },
     paragraphStyles: [

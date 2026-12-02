@@ -127,4 +127,43 @@ const M2 = [
     of: ["Procesa de 2.7 a 4.5 kg de producto fresco por lote (4 bandejas de acero inoxidable).", "Incluye bomba de vacío industrial, mangueras y aceite para la bomba; accesorios completos; entregada instalada.", "Opera a 110 V; 44.2 x 54.6 x 68.1 cm; garantía del fabricante de 3 años.", "Set de protección y manipulación de alimentos: 4 filipinas, 4 gorros y 4 mandiles personalizados con bordado, 1,000 guantes, 600 redecillas, 1,000 mascarillas, 4 toallas de cocina, 4 limpiadores y 1 contenedor de residuos con tapa."] },
 ];
 
+
+// Texto LITERAL de la columna "Descripción" del Formulario F2 oficial (SEI-18/2026-MINDEL), por renglón.
+const FORM_M1 = {
+  1: ["Clavijero de 20 bandejas e incluye 10 bandejas:", "Clavijero de acero inoxidable 18\"X26\", Capacidad: 20 bandejas. Separación entre niveles 80 mm, 4 ruedas giratorias con freno."],
+  2: ["Estante de 5 niveles: Fabricado en acero de alta resistencia, con una capacidad de 250 kg por nivel y una carga máxima total de 1,250 kg"],
+  3: ["Mesas de granito: Con base de acero inoxidable. 1.22 m * 0.685 m * 0.90 m"],
+  4: ["Báscula de plataforma: Con capacidad para 200 kg, y doble pantalla que indica peso, báscula de plataforma plegable posee indicadores metálicos con pintura electrostática."],
+  5: ["Cámara de refrigeración horizontal: 764 L (27 pies³), dos puertas independientes con cerradura, Rango de congelador de -8 °C a -18 °C, Rango temperatura de -1 °C a -7 °C"],
+  6: ["Aire acondicionado: De 36,000 BTU, 220 V,", "Incluye instalación eléctrica."],
+  7: ["Derretidora o Fundidora:", "Capacidad de fundido, funde hasta 10 a 12 kg por lote, temperatura rango ajustable de 0°C a 95°C (32-203°F) con 5 placas calefactoras que garanticen derretido uniforme sin quemar. En acero inoxidable."],
+  8: ["Dosificadora Automática (10-999g): En acero inoxidable, diseño de piso con 4 ruedas , panel de control simple, flujo de trabajo continuo, 110V"],
+  9: ["Envasadora al vacío: Fabricada íntegramente en acero inoxidable 304 (interior y exterior),", "incluye kit de inicio, 1 junta de espuma de repuesto y guía impresa. Botones metálicos para operación automática de un solo toque."],
+  10: ["Estación de lavado de manos:", "Lavado de manos de acero inoxidable, activación de pedal. Incluye 1 Dispensador de jabón, 1 Dispensador de papel, 1 basurero metal, 1 Dispensador de alcohol sanitizante.", "Incluye instalación de fontanería y accesorios, 4 rollos de papel de cocina/toalla, 1 carga de jabón sanitizante y 1 carga de alcohol en gel."],
+  11: ["Etiquetadora térmica:", "Tecnología térmica directa que no requiera tinta ni tóner, incluye rollos internos y papel plegado. Incluye paquete de etiquetas: Rectangulares adhesivas para impresión térmica. 3 tamaños diferentes.  paquete total de 2250 unidades"],
+  12: ["Mesa de acero inoxidable bajas: 1.22 m * 0.685 m * 0.30 m de alto"],
+  13: ["Mesa de acero inoxidable estándar: 1.22 m * 0.685 m * 0.90 m"],
+  14: ["Mezcladora de polvo:", "carga de 3 a 20 kg. tecnología de inversión automática 360° (ida y vuelta), Fabricado en acero inoxidable 304 (anticorrosión y antioxidante), Incluye acomodación eléctrica sencilla en tomacorriente."],
+  15: ["Micrómetro digital con Pantalla LCD:", "Rango de medición de 0 a 25 mm resolución de 0.001 mm  y precisión de ±0.0025 mm. Que incluya estuche y baterías"],
+  16: ["Molino refinador: De cacao de 12 a 25 libras.", "Capacidad de 12 a 25 libras. 15 a 18 micras, Panel de control para regulación de velocidad. Cilindro de acero inoxidable."],
+  17: ["Molino pulverizador: De 6.6 libras o 3 kilos", "Fabricado en acero inoxidable 304 grado alimenticio, cuchillas metálicas resistentes, ajustable de 50 a 300 mesh, opera a 110 V"],
+  18: ["Prensa de aceite comercial: Diseño para trabajo de 24 horas continuas.", "Fabricada completamente en acero inoxidable grado alimenticio 304, alcanza una tasa de extracción de aceite de hasta el 60%; Sistema de refrigeración por aire forzado que permite operar sin sobrecalentamiento.", " Incluye un controlador de temperatura inteligente con rango ajustable de 100°C a 300°C"],
+  19: ["Zaranda Eléctrica Vibratoria: Motor de 180W  y diámetro de criba 400 mm", " incluye malla de 60 mesh por defecto (se puede personalizar), con salida de 100 mm. Construcción y diseño: Cuerpo en acero inoxidable y acero al carbono con soldadura de alta precisión, diseño de tamiz cónico"],
+  20: ["Selladora Continua (6-12 mm): Velocidad de sellado de 0 a 16 m/min y ancho de sellado de 6 a 12 milímetros  panel de control digital con ajuste de temperatura, a 110V),"],
+  21: ["Atemperadora de manteca: Capacidad de tanque de 6 kg, fabricado en acero inoxidable, sistema de control con pantalla táctil, operación (Manual, Automático y Standby). incluye una mesa vibratoria integrada que facilita el moldeado y ayuda a eliminar burbujas. Incluye moldes de policarbonato, juego de 20 unidades y  un kit de utensilios y herramientas de cocina y accesorios."],
+  22: ["Termómetro industrial infrarrojo de alimentos: control de tostado, prensado en frío/caliente, temperado de manteca,", "Incluye termómetro, termopar tipo K, bolsa de almacenaje, 2 pilas AAA y manual."],
+};
+const FORM_M2 = {
+  1: ["Grageadora: Tambor recubridor de semillas.", "Máquina con placa calefactora integrada, capacidad de 2 a 5 kg Diámetro del tambor de 300 mm, 110V, potencia nominal de 180 W, peso de 15 kg. Incluye kit de utensilios y herramientas de cocina."],
+  2: ["Derretidora o Fundidora:", "Capacidad fundido entre 10 a 12 kg por lote, temperatura rango ajustable de 0°C a 95°C con 5 placas calefactoras que garanticen derretido uniforme sin quemar. Panel de control con pantalla digital."],
+  3: ["Selladora Continua: de Bandas 6-12 mm construcción en acero resistente a corrosión y óxido, velocidad de sellado ajustable de 0 a 16 m/min, compatible con bolsas plásticas de espesor 0.02-0.8 mm. panel de control digital con ajuste de temperatura, 600W / 110V"],
+  4: ["Refinadora de cacao con capacidad de 3 a 4.5 kg, con rodillos de granito"],
+  5: ["Etiquetadora térmica:", "Tecnología térmica directa que no requiera tinta ni tóner, incluye  rollos internos y papel plegado"],
+  6: ["Máquina de chocolate caliente:", "Capacidad de 10 litros que sirve hasta 80 tazas continuamente, panel táctil LED placa calefactora de acero inoxidable, grifo de acero inoxidable 304, con aspas mezcladoras de policarbonato grado alimenticio."],
+  7: ["Cámara de frío pequeña:", "Cámara de refrigeración pequeña de 7 pies cubicos", "Distribución uniforme del frío en todo el interior.", "Sistema de condensación integrado.", "3 parrillas", "Termostato ajustable.", "Puerta con cerradura."],
+  8: ["Máquina liofilizadora:", "Con capacidad de 2.7 a 4.5 kg de producto fresco, con accesorios completos e instalada, incluye bomba de vacío industrial y mangueras, aceite para la bomba de grado comercial o el oficial de la marca, 110 voltios. Incluye set de protección, manipulación de alimentos y accesorios"],
+};
+M1.forEach((it) => { it.form = FORM_M1[it.n]; });
+M2.forEach((it) => { it.form = FORM_M2[it.n]; });
+
 module.exports = { M1, M2 };

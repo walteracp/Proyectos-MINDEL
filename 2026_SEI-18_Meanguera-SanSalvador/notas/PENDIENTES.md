@@ -20,6 +20,14 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - [ ] F2: edad de la representante legal.
 - [ ] F5: datos del notario, hora, día, edad en letras, número de hojas y relación de personería. **Debe ir certificado por notario.**
 
+## Formularios (F1, F2, F3, F4, F5, F7, Anexo 1)
+
+- Los formularios se transcribieron **literalmente** del archivo oficial "FORMULARIOS A EDITAR Y PRESENTAR.pdf", que es un escaneo sin texto editable. Se llenaron solo los espacios en blanco y los marcadores [ ]. El texto del MINDEL no se modificó, ni siquiera sus erratas.
+- F2: el MINDEL escribió "No. SI- ___/2026-MINDEL". Se dejó como está, con "18" en el espacio, resaltado en amarillo y con un comentario de Word que explica la errata.
+- Anexo 1: se conserva el texto del MINDEL "AMPLIACIÓN DE BODEGA ... ZAPOTITÁN" tal como viene en el formulario oficial.
+- F2 y F5 no traen línea de firma en el formato del MINDEL. Se dejó espacio en blanco para firma y sello, sin agregar texto.
+- [ ] Comentario de Percy (Introducción, objetivo): definir dónde y cómo indicar que la propuesta asume que la infraestructura está lista y que cualquier atraso del MINDEL genera un pago complementario. **Pendiente de decisión.**
+
 ## Verificar
 
 - [ ] Teléfono de contacto: se usó +503 7021 7204, que es el de las bases 2026. En 2025 se usó +503 7089 3434.
