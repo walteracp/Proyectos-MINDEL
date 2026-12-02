@@ -54,7 +54,7 @@
 + Instalación: acomodación eléctrica según equipos; entrenamiento con manuales
 
 ## Documentos a presentar
-F1, F2 (columna "ofertadas"), F3, F4 (+ NIT, IVA, DUI), F5 notariado, F7 exención (por haber participado en SEI-28/2025 si docs/solvencias siguen vigentes), Anexo 1 si pide anticipo. Solvencias DGII, municipal, ISSS, AFP (ahora vía ISP/CSP) dentro de 5 días hábiles tras adjudicación.
+F1, F2 (columna "ofertadas"), F3, F4 (+ NIT, IVA, DUI), F5 notariado, F7 exención referida a SEI-18/2026-MINDEL (si docs/solvencias siguen vigentes), Anexo 1 si pide anticipo. Solvencias DGII, municipal, ISSS, AFP (ahora vía ISP/CSP) dentro de 5 días hábiles tras adjudicación.
 
 ## Inconsistencias del pliego
 - "Miércoles 03" vs jueves; apertura "10:05 P.M."

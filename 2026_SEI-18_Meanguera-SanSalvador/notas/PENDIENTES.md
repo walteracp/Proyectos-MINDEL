@@ -24,7 +24,7 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 
 - [ ] Teléfono de contacto: se usó +503 7021 7204, que es el de las bases 2026. En 2025 se usó +503 7089 3434.
 - [ ] F3, clasificación de la empresa: se marcó "Pequeña", como en 2025. Confirmar si corresponde a Micro.
-- [ ] F7, exención de documentos: solo aplica si los documentos y **solvencias** presentados en el SEI-28/2025 siguen **vigentes**. Si no, hay que adjuntar documentos nuevos, incluida la renovación de la matrícula 2026.
+- [ ] F7, exención de documentos: la carta se refiere al proceso SEI-18/2026-MINDEL, a pedido del usuario. Solo aplica si los documentos y las **solvencias** que ya están en poder del MINDEL siguen **vigentes**. Si no, hay que adjuntar documentos nuevos, incluida la renovación de la matrícula 2026.
 - [ ] Anexo 1, anticipo: los montos son referenciales (30% de 86,250). Se ajustan al monto adjudicado.
 - [ ] Firmar y sellar todos los formularios y adjuntar copias de NIT, tarjeta de IVA y DUI al F4.
 - [ ] Certificado MYPE de CONAMYPE: sirve para el desempate y para el pago a 30 días.

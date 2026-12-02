@@ -189,7 +189,7 @@ C.push(
 // ---------- 1. Introducción ----------
 C.push(
   H1("1. INTRODUCCIÓN Y CONTEXTO DEL PROYECTO"),
-  P(`**${EMPRESA}** (${EMP_CORTA}), inscrita en el Registro de Comercio bajo la Matrícula de Empresa No. ${MATRICULA}, tiene como actividad económica principal la **venta al por mayor de maquinaria, equipo, accesorios y partes para la industria de la alimentación**. NUYAAK resultó adjudicada en el proceso **SEI-28/2025-MINDEL**, “Suministro e instalación de un módulo post cosecha y de transformación de chocolate de tablilla en las mancomunidades” (Osicala, Morazán), por lo que conoce los requerimientos técnicos, administrativos y de calidad del MINDEL para este tipo de módulos.`),
+  P(`**${EMPRESA}** (${EMP_CORTA}), inscrita en el Registro de Comercio bajo la Matrícula de Empresa No. ${MATRICULA}, tiene como actividad económica principal la **venta al por mayor de maquinaria, equipo, accesorios y partes para la industria de la alimentación**.`),
   H2("1.1 Contexto"),
   P("En concordancia con la Política de Desarrollo de la Cadena de Cacao de El Salvador, el MINDEL implementa desde 2025 un programa de reforestación productiva con cacao de alto valor en Chalatenango, San Miguel y Morazán, orientado a generar empleo, aumentar el abastecimiento de cacao e impulsar el valor agregado desde el gobierno local. La agregación de valor a los derivados del cacao —chocolate, manteca y cocoa en polvo— permite diversificar la producción, elevar los márgenes de comercialización y posicionar la identidad territorial y los atributos de calidad del cacao salvadoreño."),
   P("Las etapas de derretido, refinado, conchado, atemperado, moldeado, enfriamiento, envasado y conservación determinan atributos como textura, brillo, estabilidad polimórfica, perfil sensorial y vida útil. Por ello, la dotación de equipos apropiados es determinante para asegurar procesos eficientes, inocuos y sostenibles."),
@@ -482,7 +482,7 @@ C.push(
   P("(b) El detalle de la propuesta es:"),
   table([1300, 5040, 1300, 2200], [
     ["ÍTEM / LOTE", "DESCRIPCIÓN DEL ENTREGABLE", "CANTIDAD", "PLAZO DE ENTREGA"],
-    ["1", "Suministro e instalación de módulo postcosecha y de transformación de chocolate (Módulo 1: Morazán Norte, Meanguera) y suministro e instalación de módulo de transformación de chocolate para desarrollo y promoción institucional (Módulo 2: San Salvador, San Jacinto, Edificio MINDEL)", "1 unidad (lote completo)", "60 días hábiles a partir de la Orden de Inicio"],
+    ["1", `“${TITULO}”. Módulo 1: Morazán Norte, Meanguera. Módulo 2: San Salvador, San Jacinto, Edificio MINDEL.`, "1 unidad (lote completo)", "60 días hábiles a partir de la Orden de Inicio"],
   ], { header: true }),
   P("(c) La propuesta será válida desde la fecha establecida como fecha límite para presentación de las propuestas, conforme a lo establecido en las Instrucciones a los Proponentes, y tendrá una validez de **cuarenta y cinco (45)** días calendario.", { before: 120 }),
   P("(d) Si nuestra propuesta es aceptada, nos comprometemos a obtener y presentar la Garantía de Cumplimiento Contractual en el periodo establecido en el documento de solicitud."),
@@ -590,7 +590,7 @@ C.push(
   formTitle("F7. Carta de Exención de Presentación de Documentos Legales y/o Solvencias"),
   P(`Lugar y fecha: ${FECHA}.`, { align: AlignmentType.RIGHT }),
   P("Señores", { after: 0 }), P("**MINISTERIO DE DESARROLLO LOCAL**", { after: 0 }), P("Presente.", { after: 200 }),
-  P(`La suscrita, por este medio hago constar que para el proceso de compra con referencia número **SEI-28/2025-MINDEL** denominado “Suministro e instalación de un módulo post cosecha y de transformación de chocolate de tablilla en las mancomunidades”, entregué copias de documentos legales con las que acredito la personería con la que actúo en nombre de **${EMPRESA}**; así como solvencias de las obligaciones tributarias, de seguridad social, previsional y municipal, las que se encuentran aún vigentes. Por lo que solicito se me exonere de la presentación de esta documentación en el proceso de compra con referencia número **${PROC}** denominado “${TITULO}”, por haberse presentado anteriormente en su institución.`),
+  P(`La suscrita, por este medio hago constar que para el proceso de compra con referencia número **${PROC}** denominado “${TITULO}”, entregué copias de documentos legales con las que acredito la personería con la que actúo en nombre de **${EMPRESA}**; así como solvencias de las obligaciones tributarias, de seguridad social, previsional y municipal, las que se encuentran aún vigentes. Por lo que solicito se me exonere de la presentación de esta documentación en el proceso de compra con referencia número **${PROC}** denominado “${TITULO}”, por haberse presentado anteriormente en su institución.`),
   P("Todo lo anterior en cumplimiento a lo establecido en el Art. 99 inciso tercero de la Ley de Compras Públicas; y el principio de antiformalismo y eliminación de requisitos innecesarios regulados en los artículos 3 y 4 de la Ley de Procedimientos Administrativos."),
   P("Sin otro particular,"),
   ...firma([new Paragraph({ children: [new TextRun("DUI No. 05036091-3")], alignment: AlignmentType.CENTER, spacing: { after: 0 } })]),
