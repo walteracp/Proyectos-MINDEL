@@ -22,11 +22,11 @@ module.exports = function buildForms(ctx) {
   const f = (text, o = {}) => r(text, o);
   const pend = (text, o = {}) => r(text, { ...o, hl: "yellow", b: o.b ?? true });
   const para = (children, o = {}) => new Paragraph({ children, alignment: o.align ?? AlignmentType.JUSTIFIED, spacing: { after: o.after ?? 120, before: o.before ?? 0, line: o.line ?? 276 }, indent: o.indent, keepNext: o.keepNext, pageBreakBefore: o.pb, tabStops: o.tabs });
-  const pic = (k, w) => { const [iw, ih] = SIZES[k]; return new ImageRun({ type: "jpg", data: img(k), transformation: { width: w, height: Math.round(w * ih / iw) }, altText: { title: k, description: k, name: k } }); };
+  const pic = (k, w) => { const [iw, ih] = SIZES[k]; return new ImageRun({ type: k === "logo_mindel" ? "png" : "jpg", data: img(k), transformation: { width: w, height: Math.round(w * ih / iw) }, altText: { title: k, description: k, name: k } }); };
   const mindelHead = (title, opts = {}) => {
     TOC.push([1, title]);
     return [
-      new Paragraph({ children: [pic("mindel_header", 150)], alignment: AlignmentType.CENTER, pageBreakBefore: true, spacing: { after: 60 } }),
+      new Paragraph({ children: [pic("logo_mindel", 150)], alignment: AlignmentType.CENTER, pageBreakBefore: true, spacing: { after: 80 } }),
       new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: title, color: "000000", bold: !!opts.bold, font: opts.font ?? "Calibri", size: 24 })], alignment: opts.align ?? AlignmentType.CENTER, spacing: { before: 0, after: 160 } }),
     ];
   };
@@ -45,7 +45,7 @@ module.exports = function buildForms(ctx) {
   // Firma estilo MINDEL: f.* ____  ____ / [nombre rep] [sello] / [nombre persona jurídica]
   function firmaMindel(nombreRepPh, nombrePjPh, nota) {
     const out = [
-      new Paragraph({ children: [r("f.*"), r("_______________________________________________"), r("\t__________________")], tabStops: [{ type: TabStopType.LEFT, position: 6600 }], spacing: { before: 700, after: 0 } }),
+      new Paragraph({ children: [r("f.*"), r("_______________________________________________"), r("\t__________________")], tabStops: [{ type: TabStopType.LEFT, position: 6600 }], spacing: { before: 500, after: 0 } }),
       new Paragraph({ children: [f(REP), r("\t"), r("[sello]", { i: true, u: true })], tabStops: [{ type: TabStopType.LEFT, position: 7200 }], spacing: { after: 0 }, indent: { left: 400 } }),
       new Paragraph({ children: [f(RAZON)], spacing: { after: 160 }, indent: { left: 400 } }),
     ];

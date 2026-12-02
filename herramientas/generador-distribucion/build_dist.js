@@ -304,10 +304,10 @@ S4.push(
   H2("2.9 Instalaciones requeridas por zona"),
   table([2000, 3920, 3920], [
     ["Instalación", "Zona A", "Zona B"],
-    ["Eléctrica 110 V", "Derretidoras (2), mezcladora, báscula; circuitos dedicados para los 2 molinos pulverizadores (5,000 W c/u) y las 2 prensas (hasta 3,000 W c/u).", "Cámara de refrigeración (circuito dedicado), dosificadora, selladora, envasadora al vacío, etiquetadora y báscula."],
+    ["Eléctrica 110 V", "Derretidoras (2, 500 W c/u), mezcladora, báscula y zaranda (según placa); circuitos dedicados para los 2 molinos pulverizadores (5,000 W c/u) y las 2 prensas de aceite (hasta 3,000 W c/u; versión de 110 V o 220 V según la acomodación eléctrica del sitio).", "Cámara de refrigeración 764 L (circuito dedicado), dosificadora (200 W), selladora (600 W), envasadora al vacío (400 W), etiquetadora y báscula."],
     ["Eléctrica 220 V", "—", "Molino refinador (0.5 HP), atemperadora (230 V, 1 kW) y aire acondicionado de 36,000 BTU (circuito dedicado, incluido en la oferta)."],
     ["Agua y drenaje", "Estación de lavado de manos con pedal junto a P2 (fontanería incluida en la oferta).", "—"],
-    ["Climatización", "Ventilación natural por ventanas altas con malla.", "Aire acondicionado sobre la Pared 1 para mantener el área de chocolate entre 18 y 22 °C."],
+    ["Climatización", "Ventanas altas con malla; el aire acondicionado de la Zona B llega por el paso entre zonas.", "Aire acondicionado de 36,000 BTU sobre la Pared 1: climatiza el área de procesamiento de 28 m², con prioridad en templado y moldeo (18 a 22 °C)."],
     ["Iluminación", "Ventanas altas V1, V3 y V5 más iluminación artificial existente.", "Ventanas altas V2, V4 y V6 más iluminación artificial existente."],
   ], { header: true, size: 18 }),
   P("**Recomendación:** la convocatoria no incluye un fregadero para lavar utensilios y moldes en el Módulo 1. Se recomienda coordinar con el MINDEL un punto de lavado de utensilios cercano al módulo.", { before: 120 }),
