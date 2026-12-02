@@ -63,11 +63,17 @@ for o in OUTLETS: outlet(ax, *o)
 ax.add_patch(Rectangle((TD[0] - 0.22, TD[1]), 0.44, 0.16, facecolor="#1B2631", edgecolor="#1B2631", zorder=13))
 ax.text(TD[0], TD[1] + 0.33, "TD", fontsize=9, fontweight="bold", ha="center", va="center", color="#1B2631", zorder=14)
 ax.text(TD[0], TD[1] + 0.52, "tablero propuesto", fontsize=6.5, ha="center", va="center", color="#1B2631", zorder=14)
+# acometida eléctrica propuesta y unidad exterior del A/C
+ax.add_line(Line2D([TD[0], TD[0]], [-0.45, 0.0], color="#1B2631", lw=1.6, zorder=12))
+ax.add_patch(Rectangle((TD[0] - 0.12, -0.57), 0.24, 0.24, facecolor="white", edgecolor="#1B2631", lw=1.4, zorder=13))
+ax.text(TD[0], -0.45, "AE", fontsize=6.5, fontweight="bold", color="#1B2631", ha="center", va="center", zorder=14)
+ax.text(TD[0] + 0.20, -0.45, "Acometida eléctrica (propuesta)", fontsize=6.6, color="#1B2631", va="center")
+draw_uc(ax)
 dims(ax); scale_bar(ax)
 
 fig.text(0.035, 0.955, "PLANO DE TOMACORRIENTES Y CIRCUITOS – MÓDULO 1", fontsize=17, fontweight="bold", va="top")
-fig.text(0.035, 0.905, "MEANGUERA, MORAZÁN NORTE · PROCESO SEI-18/2026-MINDEL · Requerimientos según la Propuesta Técnica (sección 2.3)", fontsize=10.5)
-fig.text(0.035, 0.882, "Ubicación de equipos según el plano de distribución · Interior 7.00 × 4.00 m · Cotas en metros", fontsize=9.5)
+fig.text(0.035, 0.905, "MEANGUERA, MORAZÁN NORTE · PROCESO SEI-18/2026-MINDEL · Requerimientos de energía según las fichas técnicas ofertadas", fontsize=10.5)
+fig.text(0.035, 0.882, "Puntos requeridos para la adecuación del inmueble (a cargo del MINDEL) · Interior 7.00 × 4.00 m · Cotas en metros", fontsize=9.5)
 
 # Cuadro de circuitos
 lx = 0.655; y = 0.955
@@ -83,7 +89,7 @@ for c, eq, v, p, t, tomas in CIRCUITS:
     fig.text(lx + 0.035, y, eqs, fontsize=7.0)
     fig.text(lx + 0.035, y - 0.0115, tomas, fontsize=6.2, color="#555")
     fig.text(lx + 0.165, y, v, fontsize=7.0)
-    fig.text(lx + 0.212, y, p, fontsize=6.8)
+    fig.text(lx + 0.212, y, p, fontsize=6.8, bbox=dict(boxstyle="square,pad=0.15", fc="#FFF200", ec="none") if "5,000" in p else None)
     fig.text(lx + 0.29, y, t, fontsize=7.0, color=CDED if t == "Dedicado" else "#333")
 fig.text(lx, y - 0.03, "Mesa 11: selladora (600 W), envasadora al vacío (400 W) y etiquetadora térmica.\n* Potencia declarada por el proveedor; verificar en placa (a 110 V equivaldría a ~45 A).\nPrensas: 1,150 W nominal, 3,000 W máximo.", fontsize=6.6, color="#444", va="top")
 
@@ -103,6 +109,10 @@ sym(sy - 0.142, lambda a: (a.add_patch(Rectangle((-0.8, -0.8), 1.6, 1.6, facecol
 sym(sy - 0.170, lambda a: a.add_patch(Rectangle((-0.9, -0.35), 1.8, 0.7, color="#1B2631")), "Tablero de distribución (TD)")
 sym(sy - 0.198, lambda a: a.add_patch(Rectangle((-0.9, -0.5), 1.8, 1.0, facecolor="#F1F1F1", edgecolor="#9A9A9A")), "Equipo (número del plano de distribución)")
 
+def s_uc(a):
+    a.add_patch(Rectangle((-0.95, -0.45), 1.9, 0.9, facecolor="#FFF7E0", edgecolor="#B06A00", lw=1.0))
+sym(sy - 0.226, s_uc, "Unidad exterior del A/C (UC) y línea de refrigerante")
+sym(sy - 0.254, lambda a: a.add_patch(Rectangle((-0.6, -0.6), 1.2, 1.2, facecolor="white", edgecolor="#1B2631", lw=1.3)), "Acometida eléctrica (AE), propuesta")
 nx = 0.862
 fig.text(nx, 0.37, "ALTURAS DE MONTAJE", fontsize=10, fontweight="bold")
 for i, t in enumerate(["Sobre mesas de 0.90 m: 1.10 m", "Mesas bajas (prensas): 0.60 m", "Equipos de piso: 0.40 m", "A/C (desconectador): 2.20 m", "Melanger: caja de piso", "Tablero: 1.50 m"]):
@@ -111,10 +121,10 @@ for i, t in enumerate(["Sobre mesas de 0.90 m: 1.10 m", "Mesas bajas (prensas): 
 ax2 = fig.add_axes([0.035, 0.008, 0.60, 0.092]); ax2.axis("off")
 ax2.add_patch(FancyBboxPatch((0, 0.03), 0.98, 0.94, boxstyle="round,pad=0.0,rounding_size=0.02", facecolor="white", edgecolor="#555", lw=0.8, transform=ax2.transAxes))
 ax2.text(0.012, 0.88, "NOTAS", fontsize=8.5, fontweight="bold", transform=ax2.transAxes, va="top")
-notes = ["Todos los tomacorrientes con polo a tierra; ninguno a menos de 0.60 m de la estación de lavado de manos (equipo 8).",
+notes = ["Adecuación eléctrica del inmueble (acometida, tablero, circuitos y tomacorrientes) a cargo del MINDEL; NUYAAK verifica y acomoda el requerimiento de energía de cada equipo y lo conecta.",
+         "Todos los tomacorrientes con polo a tierra; ninguno a menos de 0.60 m de un punto de agua. A/C: circuito 220 V dedicado con desconectador, pase de muro y base para la unidad exterior (UC).",
          "Calibre de conductores y protecciones definidos por el electricista según la potencia de placa de cada equipo (Especificaciones Técnicas: verificación y acomodación del requerimiento de energía).",
-         "Ubicación del tablero (TD) propuesta; confirmar con la acometida existente del inmueble. La caja de piso del melanger evita cables sueltos en el área de trabajo.",
-         "Ubicación de equipos según el plano de distribución; las posiciones finales se confirman en obra con el Administrador de Contrato."]
+                  "Acometida (AE) y tablero (TD) propuestos. Molinos: verificar en placa la potencia de 5,000 W (resaltada) antes de dimensionar C1 y C2. Posiciones finales en obra con el Administrador de Contrato."]
 for i, t in enumerate(notes):
     ax2.text(0.012, 0.66 - 0.17 * i, "• " + t, fontsize=6.9, transform=ax2.transAxes, va="top")
 fig.savefig(OUT, dpi=200, facecolor="white")

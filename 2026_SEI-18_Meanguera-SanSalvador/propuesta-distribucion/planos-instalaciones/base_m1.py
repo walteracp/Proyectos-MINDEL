@@ -68,3 +68,11 @@ def dims(ax):
     hdim(0, W, -0.95, "7.00 (interior)")
     ax.annotate("", xy=(-0.95, 0), xytext=(-0.95, H), arrowprops=dict(arrowstyle="<|-|>", lw=0.7, color="#333", mutation_scale=7))
     ax.text(-1.02, H / 2, "4.00 (interior)", fontsize=7.5, ha="right", va="center", rotation=90, color="#333")
+
+UC = (6.05, -0.80, 1.00, 0.35)   # unidad condensadora del A/C, exterior de Pared 1 (propuesta)
+def draw_uc(ax):
+    x, y, w, d = UC
+    ax.add_patch(Rectangle((x, y), w, d, facecolor="#FFF7E0", edgecolor="#B06A00", lw=1.0, zorder=11))
+    ax.text(x + w / 2, y + d / 2, "UC · A/C exterior", fontsize=6.4, color="#B06A00", fontweight="bold", ha="center", va="center", zorder=12)
+    for dx in (0.20, 0.27):   # línea de refrigerante (pase de muro)
+        ax.add_line(Line2D([x + dx, x + dx], [y + d, 0.06], color="#7D3C98", lw=1.0, ls=(0, (2, 1.5)), zorder=10))

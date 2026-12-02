@@ -5,7 +5,7 @@ const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, Header, Footer,
   AlignmentType, HeadingLevel, WidthType, BorderStyle, ShadingType, PageNumber, PageOrientation,
   LevelFormat, VerticalAlign, TabStopType, HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom,
-  HorizontalPositionAlign, VerticalPositionAlign, TextWrappingType, CommentRangeStart, CommentRangeEnd, CommentReference,
+  HorizontalPositionAlign, VerticalPositionAlign, TextWrappingType, CommentRangeStart, CommentRangeEnd, CommentReference, PageBreak,
 } = require("docx");
 
 const IMG = path.join(__dirname, "img");
@@ -69,6 +69,9 @@ function fig(k, num, desc, maxW, maxH) {
 }
 // comentarios (borrador del Módulo 2)
 const COMMENTS = []; let cid = 0;
+const SCOPE_ID = cid++;
+COMMENTS.push({ id: SCOPE_ID, author: "Claude (revisión NUYAAK)", initials: "CL", date: new Date("2026-12-02T09:00:00Z"), children: [new Paragraph({ children: [new TextRun("Confirmar el alcance con el MINDEL: las Especificaciones Técnicas piden al proveedor la verificación y acomodación del requerimiento de energía según cada equipo, y la propuesta técnica (sección 5 y precios) lo incluye. Este párrafo deja al MINDEL la adecuación del inmueble (acometidas, circuitos, red de agua) y a NUYAAK la verificación, acomodación e instalación de los equipos. Ajustar si el MINDEL indica otra división.")] })] });
+const MOLINO_CMT = "Verificar este dato: el proveedor declara 5,000 W por molino pulverizador. A 110 V equivale a ~45 A por equipo, una carga muy alta para un tomacorriente. Confirmar en la placa del equipo o con el proveedor (potencia real y voltaje) antes de que el MINDEL dimensione los circuitos C1 y C2.";
 function pend(text, comment) { // párrafo con texto pendiente resaltado + comentario de Word
   const id = cid++;
   COMMENTS.push({ id, author: "Claude (revisión NUYAAK)", initials: "CL", date: new Date("2026-12-02T09:00:00Z"), children: [new Paragraph({ children: [new TextRun(comment)] })] });
@@ -304,20 +307,31 @@ S4.push(
   H2("2.9 Instalaciones requeridas por zona"),
   table([2000, 3920, 3920], [
     ["Instalación", "Zona A", "Zona B"],
-    ["Eléctrica 110 V", "Derretidoras (2, 500 W c/u), mezcladora, báscula y zaranda (según placa); circuitos dedicados para los 2 molinos pulverizadores (5,000 W c/u) y las 2 prensas de aceite (hasta 3,000 W c/u; versión de 110 V o 220 V según la acomodación eléctrica del sitio).", "Cámara de refrigeración 764 L (circuito dedicado), dosificadora (200 W), selladora (600 W), envasadora al vacío (400 W), etiquetadora y báscula."],
+    ["Eléctrica 110 V", new Paragraph({ children: [...runs("Derretidoras (2, 500 W c/u), mezcladora, báscula y zaranda (según placa); circuitos dedicados para los 2 molinos pulverizadores (", { size: 18 }), ...pendRun("5,000 W c/u", MOLINO_CMT), ...runs(") y las 2 prensas de aceite (hasta 3,000 W c/u; versión de 110 V o 220 V según la acomodación eléctrica del sitio).", { size: 18 })], spacing: { after: 30 } }), "Cámara de refrigeración 764 L (circuito dedicado), dosificadora (200 W), selladora (600 W), envasadora al vacío (400 W), etiquetadora y báscula."],
     ["Eléctrica 220 V", "—", "Molino refinador (0.5 HP), atemperadora (230 V, 1 kW) y aire acondicionado de 36,000 BTU (circuito dedicado, incluido en la oferta)."],
-    ["Agua y drenaje", "Estación de lavado de manos con pedal junto a P2 (fontanería incluida en la oferta).", "—"],
+    ["Agua y drenaje", "Estación de lavado de manos con pedal junto a P2 (punto H1; la oferta incluye su instalación y conexión). Coladera de piso R1 recomendada.", "Drenaje de condensado del A/C al exterior (CD). Recomendados: fregadero para utensilios y moldes (H2) y coladera de piso (R2)."],
     ["Climatización", "Ventanas altas con malla; el aire acondicionado de la Zona B llega por el paso entre zonas.", "Aire acondicionado de 36,000 BTU sobre la Pared 1: climatiza el área de procesamiento de 28 m², con prioridad en templado y moldeo (18 a 22 °C)."],
     ["Iluminación", "Ventanas altas V1, V3 y V5 más iluminación artificial existente.", "Ventanas altas V2, V4 y V6 más iluminación artificial existente."],
   ], { header: true, size: 18 }),
-  P("**Recomendación:** la convocatoria no incluye un fregadero para lavar utensilios y moldes en el Módulo 1. Se recomienda coordinar con el MINDEL un punto de lavado de utensilios cercano al módulo.", { before: 120 }),
+  H3("Puntos de energía, agua y desagüe requeridos en el inmueble"),
+  new Paragraph({ children: [new CommentRangeStart(SCOPE_ID), ...runs("El Módulo 1 se instalará en un inmueble nuevo. La **adecuación del inmueble** (acometidas, tablero, circuitos, tomacorrientes, red de agua y desagües) **corresponde al MINDEL**; las Figuras 6 y 7 indican dónde deben quedar estos puntos según la ubicación de los equipos (Figura 5) y el flujo de proceso (Figura 4). NUYAAK verificará y acomodará el requerimiento de energía de cada equipo, e instalará y conectará los equipos ofertados, incluidos la estación de lavado de manos y el aire acondicionado."), new CommentRangeEnd(SCOPE_ID), new TextRun({ children: [new CommentReference(SCOPE_ID)] })], alignment: AlignmentType.JUSTIFIED, spacing: { before: 160, after: 120, line: 276 } }),
+  B("**Energía (Figura 6):** 18 tomacorrientes en 13 circuitos. Circuitos dedicados para los 2 molinos pulverizadores (C1 y C2), las 2 prensas de aceite (C3 y C4), la cámara de refrigeración (C8) y el aire acondicionado (C9, 220 V con desconectador). El molino refinador (melanger) se conecta en una caja de piso de 220 V para evitar cables sueltos. Alturas: 1.10 m sobre mesas, 0.60 m en las prensas y 0.40 m para equipos de piso."),
+  B("**Aire acondicionado:** además del circuito C9, el MINDEL debe prever el pase de muro para la tubería de refrigerante, la base para la unidad exterior (UC) en la Pared 1 y el drenaje del condensado al exterior (CD)."),
+  B("**Agua y desagüe (Figura 7):** el proceso de las líneas A, B y C es en seco; ningún equipo requiere conexión de agua. El agua se necesita para la higiene del personal (H1, lavamanos con pedal junto a P2) y, como recomendación, para el lavado de moldes y utensilios (H2, fregadero contra la Pared 2) y la limpieza de pisos (coladeras R1 y R2)."),
+  B("**Separación y ubicaciones:** ningún punto de agua queda a menos de 0.60 m de un tomacorriente (mínimo: 0.64 m), y el lavado se mantiene lejos de fundido, templado y moldeo. Acometidas (AE, AP), tablero (TD) y cajas de registro (CR) son ubicaciones propuestas."),
+);
+const S4b = [new Paragraph({ children: [new TextRun({ text: "Planos de puntos requeridos para la adecuación del inmueble", bold: true, size: 22, color: BLUE })], keepNext: true, spacing: { after: 60 } }),
+  ...fig("plano_electrico_m1", 6, "Plano de tomacorrientes y circuitos del Módulo 1: ubicación y altura de cada tomacorriente, circuitos dedicados, tablero y acometida propuestos, y requerimientos del aire acondicionado.", 900, 560),
+  new Paragraph({ children: [new PageBreak()] }),
+  ...fig("plano_hidraulico_m1", 7, "Plano de puntos de agua y desagüe del Módulo 1: lavamanos (requerido), fregadero y coladeras (recomendados), drenaje de condensado del A/C, acometida y cajas de registro propuestas.", 900, 560)];
+const S4c = [
   H2("2.10 Recomendaciones de operación"),
   B("Producir **por campañas o lotes** (chocolate, manteca o cocoa), con limpieza entre líneas para evitar la contaminación cruzada por polvo de cacao."),
   B("Mantener cerrada la circulación de materia prima por P1 y de producto terminado por P3; el personal entra por P2 y se lava las manos al ingresar."),
   B("Mantener libres de objetos los barridos de puertas y el paso entre zonas."),
   B("Registrar temperaturas, pesos y lotes en cada punto de control del flujograma (sección 2.7)."),
   B("La ubicación final de cada equipo se confirmará con el Administrador de Contrato al inicio de la instalación."),
-);
+];
 
 // ---------- 3. Módulo 2 (borrador) ----------
 const M2EQ = [
@@ -400,7 +414,9 @@ const doc = new Document({
     { properties: { page: { size: { width: PW, height: PH }, margin: { top: 1300, bottom: 1150, left: M, right: M, header: 500, footer: 500 } } }, headers: { default: header(CW) }, footers: { default: footer(CW) }, children: S1 },
     { properties: { page: { size: { width: PW, height: PH, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1100, bottom: 1000, left: M, right: M, header: 450, footer: 450 } } }, headers: { default: header(CWL) }, footers: { default: footer(CWL) }, children: S2 },
     { properties: { page: { size: { width: PW, height: PH, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1100, bottom: 1000, left: M, right: M, header: 450, footer: 450 } } }, headers: { default: header(CWL) }, footers: { default: footer(CWL) }, children: S3 },
-    { properties: { page: { size: { width: PW, height: PH }, margin: { top: 1300, bottom: 1150, left: M, right: M, header: 500, footer: 500 } } }, headers: { default: header(CW) }, footers: { default: footer(CW) }, children: [...S4, ...S5] },
+    { properties: { page: { size: { width: PW, height: PH }, margin: { top: 1300, bottom: 1150, left: M, right: M, header: 500, footer: 500 } } }, headers: { default: header(CW) }, footers: { default: footer(CW) }, children: S4 },
+    { properties: { page: { size: { width: PW, height: PH, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1100, bottom: 1000, left: M, right: M, header: 450, footer: 450 } } }, headers: { default: header(CWL) }, footers: { default: footer(CWL) }, children: S4b },
+    { properties: { page: { size: { width: PW, height: PH }, margin: { top: 1300, bottom: 1150, left: M, right: M, header: 500, footer: 500 } } }, headers: { default: header(CW) }, footers: { default: footer(CW) }, children: [...S4c, ...S5] },
   ],
 });
 Packer.toBuffer(doc).then((b) => { const out = process.argv[2]; fs.writeFileSync(out, b); console.log("OK", out, "figs", FIGS.length, "comments", COMMENTS.length); });

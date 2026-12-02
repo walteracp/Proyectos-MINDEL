@@ -279,7 +279,7 @@ C.push(
   H3("Módulo 1 – Meanguera"),
   loadTable(loadsM1),
   spacer(80),
-  P("Los molinos pulverizadores (5,000 W) y las prensas de aceite (hasta 3,000 W) son las cargas de mayor demanda del Módulo 1; se instalarán en circuitos independientes con protección térmica dimensionada para cada equipo, para evitar disparos de protecciones y sobrecalentamiento del cableado.", { before: 80 }),
+  new Paragraph({ children: [...runs("Los molinos pulverizadores ("), new CommentRangeStart(2), new TextRun({ text: "5,000 W", bold: true, highlight: "yellow" }), new CommentRangeEnd(2), new TextRun({ children: [new CommentReference(2)] }), ...runs(") y las prensas de aceite (hasta 3,000 W) son las cargas de mayor demanda del Módulo 1; se instalarán en circuitos independientes con protección térmica dimensionada para cada equipo, para evitar disparos de protecciones y sobrecalentamiento del cableado.")], alignment: AlignmentType.JUSTIFIED, spacing: { before: 80, after: 120, line: 276 } }),
   H3("Módulo 2 – Edificio MINDEL"),
   loadTable(loadsM2),
 );
@@ -544,7 +544,7 @@ const doc = new Document({
   title: "Propuesta Técnica y Económica " + PROC,
   description: TITULO,
   features: { updateFields: true },
-  comments: { children: [...FORMS.comments, { id: 1, author: "Percy Ac-Pangan", initials: "PA", date: new Date("2026-12-02T03:00:00Z"), children: [new Paragraph({ children: [new TextRun("Es necesario indicar que el MINDEL debe asegurar las mejoras en infraestructura en tiempo, que permita que nuestra empresa logre completar la instalación y puesta en marcha. De lo contrario, a la entrega de los equipos, debemos solicitar el pago complementario, porque no podemos asumir riesgo financiero para cubrir este tiempo, estamos haciendo una propuesta basada en esto, caso contrario debemos solicitar el pago, porque es un costo adicional que no está considerado en esta propuesta, esta propuesta está pensada en que las instalaciones están listas para ser utilizadas.  Buscar el lugar indicado para mencionar esto.")] })] }] },
+  comments: { children: [...FORMS.comments, { id: 2, author: "Claude (revisión NUYAAK)", initials: "CL", date: new Date("2026-12-02T09:00:00Z"), children: [new Paragraph({ children: [new TextRun("Verificar este dato: el proveedor declara 5,000 W por molino pulverizador. A 110 V equivale a ~45 A por equipo, una carga muy alta para un tomacorriente. Confirmar en la placa del equipo o con el proveedor (potencia real y voltaje) antes de que el MINDEL dimensione los circuitos C1 y C2.")] })] }, { id: 1, author: "Percy Ac-Pangan", initials: "PA", date: new Date("2026-12-02T03:00:00Z"), children: [new Paragraph({ children: [new TextRun("Es necesario indicar que el MINDEL debe asegurar las mejoras en infraestructura en tiempo, que permita que nuestra empresa logre completar la instalación y puesta en marcha. De lo contrario, a la entrega de los equipos, debemos solicitar el pago complementario, porque no podemos asumir riesgo financiero para cubrir este tiempo, estamos haciendo una propuesta basada en esto, caso contrario debemos solicitar el pago, porque es un costo adicional que no está considerado en esta propuesta, esta propuesta está pensada en que las instalaciones están listas para ser utilizadas.  Buscar el lugar indicado para mencionar esto.")] })] }] },
   styles: {
     default: { document: { run: { font: FONT, size: 22 } } },
     paragraphStyles: [

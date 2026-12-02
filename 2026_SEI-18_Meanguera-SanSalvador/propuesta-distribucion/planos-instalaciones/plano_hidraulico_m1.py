@@ -69,7 +69,7 @@ pline(ax, [ACOM, (xx, yx), (xx, 0.82), (7.0, 0.82), (6.88, 0.82)], AF, (0, (5, 2
 pline(ax, [(1.36, yx), (1.36, 0.06)], AF, (0, (5, 2.5)))
 ax.add_patch(Rectangle((ACOM[0] - 0.12, ACOM[1] - 0.12), 0.24, 0.24, facecolor="white", edgecolor=AF, lw=1.4, zorder=12))
 ax.text(ACOM[0], ACOM[1], "AP", fontsize=6.5, fontweight="bold", color=AF, ha="center", va="center", zorder=13)
-ax.text(-0.98, ACOM[1] - 0.42, "Acometida de agua potable\n(ubicación a confirmar)", fontsize=6.4, color=AF, ha="left", va="center")
+ax.text(-0.98, ACOM[1] - 0.42, "Acometida de agua potable\n(propuesta)", fontsize=6.4, color=AF, ha="left", va="center")
 
 # desagües a cajas de registro
 pline(ax, [(1.59, 0.06), (1.59, CR["CR-1"][1])], DS, "-", lw=1.8)
@@ -86,7 +86,7 @@ ax.text(CR["CR-2"][0], CR["CR-2"][1] + 0.27, "CR-2", fontsize=7, fontweight="bol
 # condensado del A/C
 pline(ax, [(CD[0], 0.06), (CD[0], -0.55)], CND, "-", lw=1.6)
 ax.add_patch(FancyArrowPatch((CD[0], -0.50), (CD[0], -0.82), arrowstyle="-|>", mutation_scale=11, color=CND, lw=1.6, zorder=12))
-ax.text(CD[0] + 0.10, -0.80, "CD · condensado al exterior", fontsize=6.6, color=CND, va="center", ha="left")
+ax.text(CD[0] - 0.10, -0.80, "CD · condensado al exterior", fontsize=6.6, color=CND, va="center", ha="right")
 
 # símbolos de puntos
 for pid, x, y, t in POINTS:
@@ -101,25 +101,26 @@ tag(ax, 1.47, 0.62, "H1", AF)
 tag(ax, 6.62, 0.97, "H2", REC)
 tag(ax, 1.95, 1.12, "R1", DS)
 tag(ax, 5.95, 0.76, "R2", DS)
+draw_uc(ax)
 dims(ax); scale_bar(ax)
 
 fig.text(0.035, 0.955, "PLANO DE PUNTOS DE AGUA Y DESAGÜE – MÓDULO 1", fontsize=17, fontweight="bold", va="top")
-fig.text(0.035, 0.905, "MEANGUERA, MORAZÁN NORTE · PROCESO SEI-18/2026-MINDEL · Según el flujo de proceso (Figura 2) y el plano de distribución", fontsize=10.5)
-fig.text(0.035, 0.882, "Interior 7.00 × 4.00 m · Cotas en metros · Rutas de tubería indicativas", fontsize=9.5)
+fig.text(0.035, 0.905, "MEANGUERA, MORAZÁN NORTE · PROCESO SEI-18/2026-MINDEL · Según el flujo de proceso adaptado y el plano de distribución", fontsize=10.5)
+fig.text(0.035, 0.882, "Puntos requeridos para la adecuación del inmueble (a cargo del MINDEL) · Interior 7.00 × 4.00 m · Cotas en metros", fontsize=9.5)
 
 # ---------------- Cuadro de puntos ----------------
 lx = 0.655; y = 0.955
 fig.text(lx, y, "CUADRO DE PUNTOS HIDRÁULICOS", fontsize=10.5, fontweight="bold", va="top")
 y -= 0.035
-cols = [(0, "Punto"), (0.04, "Uso y etapa del flujo"), (0.205, "Conexiones"), (0.285, "Estado")]
+cols = [(0, "Punto"), (0.04, "Uso y etapa del flujo"), (0.205, "Conexiones"), (0.285, "Prioridad")]
 for dx, t in cols: fig.text(lx + dx, y, t, fontsize=8, fontweight="bold")
 fig.add_artist(Line2D([lx, lx + 0.335], [y - 0.006, y - 0.006], color="#333", lw=0.8, transform=fig.transFigure))
 ROWS = [
-    ("H1", "Lavamanos con pedal (8)", "Higiene del personal al ingresar (P2),\nantes de cualquier etapa (1–19)", "Agua fría ½\"\nDesagüe Ø 1½\"", "Incluido en\nla oferta", "#1E8449"),
-    ("H2", "Fregadero para utensilios y moldes", "Lavado de moldes y utensilios: fundido (4),\nmoldeo (8, 12), molienda y tamizado (13–14)", "Agua fría ½\"\nDesagüe Ø 2\" con\ntrampa de grasa", "Recomendado\n(no incluido)", REC),
-    ("R1", "Coladera de piso, Zona A", "Limpieza de piso al cierre de jornada", "Desagüe Ø 2\" con\nrejilla y sifón", "Opcional", "#7A7A7A"),
-    ("R2", "Coladera de piso, Zona B", "Limpieza del área de lavado (H2)", "Desagüe Ø 2\" con\nrejilla y sifón", "Opcional", "#7A7A7A"),
-    ("CD", "Condensado del A/C (19)", "Climatización de templado y moldeo", "Tubo Ø ¾\" con\npendiente al exterior", "Incluido\n(con el A/C)", "#1E8449"),
+    ("H1", "Lavamanos con pedal (8)", "Higiene del personal al ingresar (P2),\nantes de cualquier etapa (1–19)", "Agua fría ½\"\nDesagüe Ø 1½\"", "Requerido", "#1E8449"),
+    ("H2", "Fregadero para utensilios y moldes", "Lavado de moldes y utensilios: fundido (4),\nmoldeo (8, 12), molienda y tamizado (13–14)", "Agua fría ½\"\nDesagüe Ø 2\" con\ntrampa de grasa", "Recomendado", REC),
+    ("R1", "Coladera de piso, Zona A", "Limpieza de piso al cierre de jornada", "Desagüe Ø 2\" con\nrejilla y sifón", "Recomendado", REC),
+    ("R2", "Coladera de piso, Zona B", "Limpieza del área de lavado (H2)", "Desagüe Ø 2\" con\nrejilla y sifón", "Recomendado", REC),
+    ("CD", "Condensado del A/C (19)", "Climatización de templado y moldeo", "Tubo Ø ¾\" con\npendiente al exterior", "Requerido", "#1E8449"),
 ]
 y -= 0.032
 for pid, eq, use, con, st, sc in ROWS:
@@ -147,12 +148,15 @@ def s_cr(a):
 sym(sy - 0.030, lambda a: a.add_patch(Circle((0, 0), 0.55, facecolor=AF)), "Salida de agua fría en pared")
 sym(sy - 0.058, lambda a: a.add_patch(Circle((0, 0), 0.55, facecolor=DS)), "Desagüe en pared")
 sym(sy - 0.086, s_fd, "Coladera de piso con rejilla y sifón")
-sym(sy - 0.114, s_cr, "Caja de registro exterior (a confirmar)")
+sym(sy - 0.114, s_cr, "Caja de registro exterior (propuesta)")
 sym(sy - 0.142, s_line(AF, (0, (3, 1.5))), "Tubería de agua fría (indicativa)")
 sym(sy - 0.170, s_line(DS, "-"), "Desagüe de pared / bajo piso (punteado)")
 sym(sy - 0.198, s_line(CND, "-"), "Drenaje de condensado del A/C")
-sym(sy - 0.226, lambda a: a.add_patch(Rectangle((-0.9, -0.5), 1.8, 1.0, facecolor="#FDEDEC", edgecolor=REC, ls="--")), "Fregadero recomendado (no incluido)")
+sym(sy - 0.226, lambda a: a.add_patch(Rectangle((-0.9, -0.5), 1.8, 1.0, facecolor="#FDEDEC", edgecolor=REC, ls="--")), "Fregadero recomendado")
 
+def s_uc(a):
+    a.add_patch(Rectangle((-0.95, -0.45), 1.9, 0.9, facecolor="#FFF7E0", edgecolor="#B06A00", lw=1.0))
+sym(sy - 0.254, s_uc, "Unidad exterior del A/C (UC) y línea de refrigerante")
 nx = 0.862
 fig.text(nx, 0.37, "ALTURAS DE REFERENCIA", fontsize=10, fontweight="bold")
 for i, t in enumerate(["Agua fría lavamanos: 0.50 m", "Desagüe lavamanos: 0.40 m", "Agua fría fregadero: 0.55 m", "Desagüe fregadero: 0.45 m",
@@ -164,8 +168,8 @@ ax2.add_patch(FancyBboxPatch((0, 0.03), 0.98, 0.94, boxstyle="round,pad=0.0,roun
 ax2.text(0.012, 0.88, "NOTAS", fontsize=8.5, fontweight="bold", transform=ax2.transAxes, va="top")
 notes = [f"Todo punto de agua queda a 0.60 m o más de cualquier tomacorriente (separación mínima resultante: {mind[0][0]:.2f} m, {mind[0][1]}).",
          "El lavado de utensilios y las coladeras se mantienen lejos de fundido, templado y moldeo: la humedad daña el chocolate. Las rutas de tubería son indicativas.",
-         "La oferta incluye la fontanería del lavamanos (8) y el drenaje del condensado del A/C. Fregadero y coladeras: recomendación para coordinar con el MINDEL.",
-         "Acometida de agua potable y cajas de registro: ubicación a confirmar en la visita al inmueble con el Administrador de Contrato."]
+         "La red de agua y desagüe del inmueble (acometida AP, tuberías, cajas CR y puntos H, R y CD) corresponde al MINDEL; NUYAAK instala y conecta el lavamanos (8) y el A/C (19).",
+         "A/C: drenaje de condensado al exterior, pase de muro para la tubería de refrigerante y base para la unidad exterior (UC). Ubicaciones propuestas; confirmar en obra."]
 for i, t in enumerate(notes):
     ax2.text(0.012, 0.66 - 0.17 * i, "• " + t, fontsize=6.9, transform=ax2.transAxes, va="top")
 fig.savefig(OUT, dpi=200, facecolor="white")
