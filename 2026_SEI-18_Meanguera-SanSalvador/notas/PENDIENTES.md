@@ -56,3 +56,9 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - Por ser planta de alimentos con A/C, el plano (Figura 7 de la propuesta) ya no dice "ventana con malla", solo "Ventana". Corregido en el PNG y PDF de `planos-y-3d/` y en el documento de distribución.
 - En el Word de la propuesta se quitó "con malla" en dos frases con control de cambios (aceptar o rechazar en Word).
 - El Word de la propuesta tiene ediciones directas de Walter (commit "mind"); ese Word es la versión maestra. No regenerarlo con `herramientas/generador-propuesta/build.js` sin antes pasar esas ediciones al generador.
+
+## F5 – Declaración jurada de cumplimiento legal y financiero (02-dic-2026)
+- Completado con los datos de la declaración de 2025: notaria Lilian Guadalupe Rivas de Rivera, personería (Registro de Comercio N.º 350, libro 4913, 20-mar-2025), "la suscrita", dos hojas útiles.
+- [ ] Hora y día: se llenan al firmar ante notario (antes del jueves 3-dic, 7:30 a.m.).
+- [ ] Confirmar edad de la Representante Legal (31 en dic-2025; quedó "treinta y dos", resaltado).
+- [ ] Confirmar notaria y que no haya modificaciones del pacto social o nueva credencial.
