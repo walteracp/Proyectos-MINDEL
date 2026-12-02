@@ -14,7 +14,9 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 
 ## Datos por completar (resaltados en amarillo en el Word)
 
-- [ ] Sección 2: descripción y fotos de los sitios de Meanguera y del edificio MINDEL (información del territorio).
+- [x] Sección 2.1, Meanguera: se incorporaron el plano y los modelos 3D (Figuras 1 a 7 en `planos-y-3d/`), con la descripción del inmueble, la tabla de puertas y ventanas y el flujo de proceso.
+- [ ] Sección 2.1: falta el acceso al sitio, el estado eléctrico 110/220 V y del tablero, y el agua y drenaje.
+- [ ] Sección 2.2, edificio MINDEL: falta la descripción y las fotos del espacio.
 - [ ] Sección 8.3: nombre y experiencia del especialista en chocolatería.
 - [ ] F1: número y fecha de las enmiendas o adendas. Revisar COMPRASAL, porque las respuestas a consultas salen el 2 de diciembre a las 3:30 p.m.
 - [ ] F2: edad de la representante legal.

@@ -110,6 +110,16 @@ const pic = (k, maxW, maxH) => {
   return new ImageRun({ type: k.startsWith("logo") || k === "watermark" ? "png" : "jpg", data: img(k), transformation: { width: Math.round(w * s), height: Math.round(h * s) }, altText: { title: k, description: "Imagen de referencia", name: k } });
 };
 
+// Figura con leyenda escrita en texto debajo (para poder referenciarla en el documento)
+const FIGS = [];
+function fig(key, num, desc, maxW = 500, maxH = 330) {
+  FIGS.push([num, desc]);
+  return [
+    new Paragraph({ children: [pic(key, maxW, maxH)], alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 60 } }),
+    new Paragraph({ children: [new TextRun({ text: `Figura ${num}. `, bold: true, size: 19 }), new TextRun({ text: desc, size: 19, italics: true })], alignment: AlignmentType.CENTER, spacing: { after: 200 } }),
+  ];
+}
+
 function firma(extra = []) {
   return [
     spacer(500),
@@ -236,7 +246,31 @@ C.push(
   P("NUYAAK conoce el territorio de Morazán Norte y las condiciones de la cadena de valor del cacao en la zona. A continuación se describen las condiciones de cada sitio y los requerimientos de energía que se verificarán y acomodarán durante la instalación."),
   H2("2.1 Módulo 1: Meanguera, Morazán Norte"),
   P(`**Ubicación:** ${M1_LUGAR}.`),
-  P("[[COMPLETAR: descripción del inmueble y del territorio (acceso, área disponible en m², estado de la instalación eléctrica 110/220 V, agua y drenaje, coordinación local). Insertar fotografías y, si se cuenta con ellos, planos de distribución.]]"),
+  P("El Módulo 1 se instalará en un inmueble de una sola nave con un **área de procesamiento interior de 4.00 × 7.00 m (28 m²)** y dimensiones exteriores de 4.40 × 7.40 m. Los muros exteriores son de ladrillo pintado de blanco con columnas lisas, de 0.20 m de espesor; la altura al alero es de 3.00 m y a la cumbrera de 3.40 m, con cubierta de lámina a dos aguas (Figura 5 y Figura 7)."),
+  P("Un **muro interior** de 3.00 m de alto y 2.50 m de largo, que parte de la Pared 3, divide parcialmente la nave en dos zonas comunicadas entre sí (Figura 1 y Figura 6). El inmueble cuenta con tres puertas metálicas de 1.20 × 2.10 m y seis ventanas altas con malla, con antepechos de 2.10 a 2.25 m, que dan ventilación e iluminación natural y dejan libre la superficie de los muros para mesas, estantes y equipos (Figuras 2 a 4)."),
+  table([900, 1300, 2500, 5140], [
+    ["Id", "Muro", "Medida (ancho × alto, m)", "Uso / antepecho"],
+    ["P1", "Pared 4", "1.20 × 2.10", "Ingreso de materia prima"],
+    ["P2", "Pared 1", "1.20 × 2.10", "Entrada principal / emergencia"],
+    ["P3", "Pared 2", "1.20 × 2.10", "Salida de productos"],
+    ["V1", "Pared 4", "1.85 × 0.80", "Ventana alta con malla, antepecho 2.10 m"],
+    ["V2", "Pared 2", "1.75 × 0.75", "Ventana alta con malla, antepecho 2.20 m"],
+    ["V3 / V4", "Pared 3", "1.50 / 1.65 × 0.60", "Ventanas altas con malla, antepecho 2.25 m"],
+    ["V5 / V6", "Pared 1", "1.65 / 1.50 × 0.60", "Ventanas altas con malla, antepecho 2.25 m"],
+  ], { header: true }),
+  P("Fuente: plano del módulo (Figura 7). Todas las medidas son estimadas y se confirmarán en obra antes de la instalación.", { run: { size: 18, italics: true }, before: 60 }),
+  P("[[COMPLETAR: acceso al sitio, estado de la instalación eléctrica 110/220 V y del tablero, y disponibilidad de agua y drenaje para la estación de lavado de manos.]]"),
+  H3("Distribución interior"),
+  ...fig("fig1", 1, "Vista superior en 3D con corte horizontal a 1.30 m: distribución interior, puertas y muro interior."),
+  H3("Cortes del inmueble"),
+  ...fig("fig2", 2, "Corte en 3D sin cubierta, vista desde las Paredes 3 y 4 (ingreso de materia prima P1 y muro interior)."),
+  ...fig("fig3", 3, "Corte en 3D sin cubierta, vista desde las Paredes 1 y 2 (entrada principal P2 y salida de productos P3)."),
+  ...fig("fig4", 4, "Corte en 3D sin cubierta, vista desde las Paredes 3 y 2 (salida de productos P3 y muro interior)."),
+  H3("Vista exterior"),
+  ...fig("fig5", 5, "Vista exterior: muros de ladrillo pintado de blanco con columnas lisas, cubierta de lámina a dos aguas, puertas y marcos de acero rojo. Persona de referencia (1.60 m) junto a la puerta P1 de la Pared 4."),
+  H3("Planta y plano con cotas"),
+  ...fig("fig6", 6, "Vista aérea minimalista en planta (sin cubierta): distribución interior, puertas P1–P3 con su giro, ventanas altas, muro interior de 2.50 m desde la Pared 3 y melanger. Cotas en metros."),
+  ...fig("fig7", 7, "Plano del Módulo Postcosecha y de Transformación de Chocolate (Meanguera): paredes desplegadas (abatidas) desde la base, puertas, ventanas, muro interior, melanger y cotas en metros. Todas las medidas son estimadas y deben confirmarse en obra.", 650, 600),
   H2("2.2 Módulo 2: Edificio MINDEL, San Salvador"),
   P(`**Ubicación:** ${M2_LUGAR}.`),
   P("[[COMPLETAR: descripción del espacio asignado en el edificio MINDEL (área, tomacorrientes disponibles, ubicación de exhibición y de eventos promocionales). Insertar fotografías si se cuenta con ellas.]]"),
@@ -274,6 +308,13 @@ C.push(
     ["**Control de calidad**", "Medición de espesor de tortas, granulometría y temperaturas de proceso.", "Micrómetros (15), termómetros (22)"],
     ["**Higiene y ambiente**", "Lavado de manos con activación de pedal y climatización de las áreas de proceso y moldeo.", "Estación de lavado (10), aire acondicionado (6), mesas (12, 13)"],
   ], { header: true }),
+  H3("Flujo de proceso en el inmueble del Módulo 1"),
+  P("La distribución del inmueble permite un **flujo unidireccional** que separa la materia prima del producto terminado (Figura 6):"),
+  B("**Ingreso de materia prima por P1 (Pared 4):** recepción y pesaje del licor de cacao en la zona de la Pared 4, donde se ubican las derretidoras, las prensas de aceite y la línea de cocoa en polvo (molinos pulverizadores, zaranda, mezcladora y dosificadora)."),
+  B("**Zona de refinado, atemperado y empaque:** al otro lado del muro interior, junto al melanger indicado en el plano (molino refinador, renglón 16), se ubican la atemperadora, la mesa de granito, la envasadora, la selladora y la etiquetadora."),
+  B("**Salida de productos por P3 (Pared 2):** el producto terminado se almacena en la cámara de refrigeración y en los estantes cercanos a la salida y se despacha sin cruzar el área de materia prima."),
+  B("**Entrada principal y de emergencia por P2 (Pared 1):** acceso del personal; junto a ella se propone ubicar la estación de lavado de manos con activación de pedal."),
+  P("Las ventanas altas con malla (Figuras 2 a 4) dejan libres los muros hasta 2.10 m para colocar mesas, estantes y equipos. La ubicación final de cada equipo se acordará con el Administrador de Contrato al inicio de la instalación."),
   H2("3.2 Módulo 2: transformación de chocolate para desarrollo y promoción"),
   P("El módulo del edificio MINDEL está orientado a la formación práctica, la producción demostrativa y los eventos promocionales, con una línea compacta que permite mostrar el proceso completo y elaborar productos de alto valor:"),
   table([2300, 4740, 2800], [
@@ -319,16 +360,18 @@ C.push(
   H2("5.1 Verificación y acomodación del requerimiento de energía"),
   B("Verificación del tablero, la capacidad disponible y el estado de tomacorrientes 110 V y 220 V en cada sitio."),
   B("Acomodación de circuitos y tomacorrientes según el voltaje y la potencia de cada equipo (sección 2.3), con circuitos dedicados para molinos pulverizadores, prensas, aire acondicionado, cámara de refrigeración y liofilizadora."),
-  B("Instalación del aire acondicionado de 36,000 BTU con su circuito 220 V y hasta 15 m de tubería sobre pared."),
+  B("Instalación del aire acondicionado de 36,000 BTU con su circuito 220 V y hasta 15 m de tubería sobre pared, para climatizar el área de procesamiento de 28 m² del Módulo 1 (Figura 7)."),
+  B("Distribución de tomacorrientes del Módulo 1 según la ubicación de los equipos en cada zona de la nave (sección 3.1 y Figura 6)."),
   B("Acomodación eléctrica sencilla en tomacorriente para la mezcladora de polvos."),
   H2("5.2 Fontanería y estación de lavado de manos"),
-  B("Instalación de la estación de lavado de manos con activación de pedal, conexión de agua y desagüe, y colocación de dispensadores y basurero."),
+  B("Instalación de la estación de lavado de manos con activación de pedal, conexión de agua y desagüe, y colocación de dispensadores y basurero; en el Módulo 1 se propone ubicarla junto a la entrada principal P2 (Figura 6)."),
   H2("5.3 Instalación de equipos y mobiliario"),
   B("Transporte, descarga y ubicación de equipos y mobiliario en cada módulo según el flujo de proceso; el transporte es responsabilidad de NUYAAK."),
   B("Nivelación, armado y conexión de cada equipo; instalación de la liofilizadora con su bomba de vacío, mangueras y aceite."),
   B("Puesta en marcha y prueba de cada equipo con materia prima, a cargo de un especialista en chocolatería."),
   H2("5.4 Rótulos de identificación"),
   B("Un rótulo por módulo de **150 cm de ancho por 75 cm de alto**, elaborado con el arte que proporcione el MINDEL (“Programa de Reforestación Productiva con Cacao de Alto Valor – Módulo Post Cosecha y Transformación de Cacao”), instalado en un lugar visible."),
+  B("En el Módulo 1, el rótulo se instalará en la fachada exterior del inmueble (Figura 5), en el punto visible que defina el MINDEL."),
   H2("5.5 Entrega de documentación"),
   B("Manuales de uso de todos los equipos, certificados de garantía, fichas técnicas y registro de la capacitación."),
 );
