@@ -38,3 +38,11 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - [ ] Anexo 1, anticipo: los montos son referenciales (30% de 86,250). Se ajustan al monto adjudicado.
 - [ ] Firmar y sellar todos los formularios y adjuntar copias de NIT, tarjeta de IVA y DUI al F4.
 - [ ] Certificado MYPE de CONAMYPE: sirve para el desempate y para el pago a 30 días.
+
+## Propuesta de Distribución (02DIC26)
+
+- [x] Módulo 1: plano de distribución, flujo adaptado, flujograma, espacios e instalaciones.
+- [ ] Módulo 2: completar los campos en amarillo (con comentario de Word) cuando el MINDEL confirme el espacio: ubicación, medidas, puertas, tomacorrientes, agua, mesas y área de público. Después, dibujar el plano del Módulo 2 (Figura 6).
+- [ ] Confirmar las huellas reales de los equipos (melanger, atemperadora, mezcladora, dosificadora) con las fichas técnicas o al recibirlos.
+- [ ] El Módulo 2 no incluye mesas en la convocatoria y todos sus equipos son de sobremesa: definir con el MINDEL qué superficie de trabajo habrá.
+- [ ] El Módulo 1 no incluye fregadero para utensilios: coordinar con el MINDEL un punto de lavado.

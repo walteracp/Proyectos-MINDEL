@@ -17,7 +17,10 @@ Repositorio privado de **NUYAAK, S.A.S. de C.V.** con las convocatorias del Mini
 | `2026_SEI-18_Meanguera-SanSalvador/bases-nuyaak/` | Cotizaciones y fichas de equipos que preparó NUYAAK (noviembre de 2026) |
 | `2026_SEI-18_Meanguera-SanSalvador/propuesta/` | Propuesta técnica y económica 2026: el Word editable y un PDF de vista previa |
 | `2026_SEI-18_Meanguera-SanSalvador/planos-y-3d/` | Plano y modelos 3D del inmueble del Módulo 1 en Meanguera (Figuras 1 a 7 de la propuesta) |
+| `2026_SEI-18_Meanguera-SanSalvador/propuesta-distribucion/` | **Propuesta de Distribución** (02DIC26), complemento de la propuesta: plano de distribución y flujo de proceso del Módulo 1; Módulo 2 en borrador |
+| `2026_SEI-18_Meanguera-SanSalvador/referencias/` | Flujo de proceso integrado de cacao a chocolate y la propuesta de distribución de referencia (junio de 2026) |
 | `2026_SEI-18_Meanguera-SanSalvador/notas/` | Análisis de la convocatoria y lista de pendientes |
+| `herramientas/generador-distribucion/` | Scripts del plano de distribución (`plano_m1.py`), del flujo (`flujo_m1.py`) y del documento (`build_dist.js`) |
 | `herramientas/generador-propuesta/` | Script (Node.js + `docx`) que genera la propuesta 2026 a partir de `items.js` (renglones, especificaciones y precios) |
 
 ## Fechas clave SEI-18/2026-MINDEL
