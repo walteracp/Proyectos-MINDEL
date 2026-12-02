@@ -1,2 +1,37 @@
-# Proyectos-MINDEL
-Proyectos-MINDEL
+# Proyectos MINDEL
+
+Repositorio privado de **NUYAAK, S.A.S. de C.V.** con las convocatorias del Ministerio de Desarrollo Local (MINDEL) de El Salvador y las propuestas presentadas para módulos de postcosecha y transformación de cacao y chocolate.
+
+> ⚠️ Contiene documentos de identidad, datos tributarios y datos bancarios de la empresa y de su representante legal. Mantener el repositorio **privado**.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `empresa/` | Documentación legal de NUYAAK: constitución, matrícula, registro de locales, balance inicial, NIT, tarjeta de IVA/NRC y DUI de la representante legal |
+| `2025_SEI-28_Osicala/` | Subasta Inversa **SEI-28/2025-MINDEL** (COMPRASAL 3700-2025-P0129). Módulo postcosecha y de chocolate de tablilla en Osicala, Morazán. **Adjudicada a NUYAAK.** |
+| `2025_SEI-28_Osicala/convocatoria/` | Invitación, documento de solicitud, términos de referencia, formularios llenos, políticas y comprobante de participación |
+| `2025_SEI-28_Osicala/propuesta-ganadora/` | Propuesta técnica y económica presentada el 9 de diciembre de 2025 |
+| `2026_SEI-18_Meanguera-SanSalvador/` | Subasta Inversa **SEI-18/2026-MINDEL**. Módulo 1 en Meanguera (Morazán Norte) y Módulo 2 en el edificio MINDEL (San Salvador) |
+| `2026_SEI-18_Meanguera-SanSalvador/convocatoria/` | Documentos oficiales de la convocatoria 2026 |
+| `2026_SEI-18_Meanguera-SanSalvador/bases-nuyaak/` | Cotizaciones y fichas de equipos que preparó NUYAAK (noviembre de 2026) |
+| `2026_SEI-18_Meanguera-SanSalvador/propuesta/` | Propuesta técnica y económica 2026: el Word editable y un PDF de vista previa |
+| `2026_SEI-18_Meanguera-SanSalvador/notas/` | Análisis de la convocatoria y lista de pendientes |
+| `herramientas/generador-propuesta/` | Script (Node.js + `docx`) que genera la propuesta 2026 a partir de `items.js` (renglones, especificaciones y precios) |
+
+## Fechas clave SEI-18/2026-MINDEL
+
+- Recepción de la propuesta técnica en COMPRASAL: **jueves 3 de diciembre de 2026, de 7:30 a 10:00 a.m.**
+- Precio base: US$84,500.00, IVA incluido, por ambos módulos.
+- Plazo máximo: 60 días hábiles. Validez de la oferta: 45 días calendario.
+
+## Regenerar la propuesta 2026
+
+```bash
+cd herramientas/generador-propuesta
+node build.js propuesta.docx          # requiere: npm i docx
+# Para actualizar la tabla de contenido: convertir a PDF con LibreOffice y luego
+python3 toc_pages.py propuesta.pdf toc_entries.json toc_pages.json && node build.js propuesta.docx
+```
+
+Las imágenes están en `assets/`.
