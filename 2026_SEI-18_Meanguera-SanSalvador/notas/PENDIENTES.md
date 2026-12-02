@@ -51,3 +51,8 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - [ ] Verificar la potencia de los molinos pulverizadores (5,000 W declarados; ~45 A a 110 V). Resaltado y con comentario en ambos Word.
 - [ ] Confirmar con el MINDEL la división del alcance: el MINDEL prepara el inmueble (acometidas, circuitos, red de agua y desagüe); NUYAAK verifica y acomoda la energía de cada equipo e instala los equipos. Comentario en la sección 2.9 del documento de distribución.
 - [ ] Figuras 6 y 7 (documento de distribución): AE, TD, AP, CR y la unidad exterior del A/C son ubicaciones propuestas.
+
+## Ventanas sin malla (02-dic-2026)
+- Por ser planta de alimentos con A/C, el plano (Figura 7 de la propuesta) ya no dice "ventana con malla", solo "Ventana". Corregido en el PNG y PDF de `planos-y-3d/` y en el documento de distribución.
+- En el Word de la propuesta se quitó "con malla" en dos frases con control de cambios (aceptar o rechazar en Word).
+- El Word de la propuesta tiene ediciones directas de Walter (commit "mind"); ese Word es la versión maestra. No regenerarlo con `herramientas/generador-propuesta/build.js` sin antes pasar esas ediciones al generador.

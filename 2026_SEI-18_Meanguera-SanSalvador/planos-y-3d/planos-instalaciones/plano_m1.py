@@ -105,7 +105,7 @@ ax.add_patch(Rectangle((-T, 0), T, H, color=wall, zorder=3))
 ax.add_patch(Rectangle((W, 0), T, H, color=wall, zorder=3))
 # muro interior
 ax.add_patch(Rectangle((IW_X0, IW_Y0), IW_X1 - IW_X0, H - IW_Y0, facecolor="white", edgecolor=wall, lw=1.2, zorder=3))
-# ventanas (altas, con malla)
+# ventanas (altas)
 for side, a, b, lab in WINDOWS:
     if side == "top": ax.add_patch(Rectangle((a, -T), b - a, T, facecolor="#BFE1F6", edgecolor="#1F5E8C", lw=0.8, zorder=4)); ax.text((a + b) / 2, -T - 0.08, lab, ha="center", va="bottom", fontsize=7.5, color="#1F5E8C")
     if side == "bottom": ax.add_patch(Rectangle((a, H), b - a, T, facecolor="#BFE1F6", edgecolor="#1F5E8C", lw=0.8, zorder=4)); ax.text((a + b) / 2, H + T + 0.08, lab, ha="center", va="top", fontsize=7.5, color="#1F5E8C")
@@ -198,7 +198,7 @@ def sym(yy, draw, txt):
 sym(sy - 0.028, lambda a: a.add_patch(Rectangle((0.05, 0.2), 0.9, 0.6, facecolor="white", edgecolor="#3B2A20")), "Equipo / mesa fija")
 sym(sy - 0.053, lambda a: a.add_patch(Rectangle((0.05, 0.2), 0.9, 0.6, facecolor="white", edgecolor="#3B2A20", ls="--")), "Equipo móvil")
 sym(sy - 0.078, lambda a: a.add_patch(Rectangle((0.05, 0.3), 0.9, 0.4, color="#2B2B2B")), "Muro exterior 0.20 m")
-sym(sy - 0.103, lambda a: a.add_patch(Rectangle((0.05, 0.3), 0.9, 0.4, facecolor="#BFE1F6", edgecolor="#1F5E8C")), "Ventana alta con malla")
+sym(sy - 0.103, lambda a: a.add_patch(Rectangle((0.05, 0.3), 0.9, 0.4, facecolor="#BFE1F6", edgecolor="#1F5E8C")), "Ventana alta")
 sym(sy - 0.128, lambda a: (a.add_line(Line2D([0.1, 0.1], [0.1, 0.9], color=dc, lw=2)), a.add_line(Line2D([0.1 + 0.8 * math.sin(math.radians(t)) for t in range(0, 91, 5)], [0.1 + 0.8 * math.cos(math.radians(t)) for t in range(0, 91, 5)], color=dc, lw=0.8, ls="--"))), "Puerta metálica y giro")
 sym(sy - 0.153, lambda a: (a.add_patch(Rectangle((0.05, 0.1), 0.42, 0.8, color=ZA)), a.add_patch(Rectangle((0.53, 0.1), 0.42, 0.8, color=ZB))), "Zona A / Zona B")
 sym(sy - 0.178, lambda a: a.add_patch(Rectangle((0.05, 0.38), 0.9, 0.24, facecolor="white", edgecolor="#2B2B2B")), "Muro interior h = 3.00 m")
