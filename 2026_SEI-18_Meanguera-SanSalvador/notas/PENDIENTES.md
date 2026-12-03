@@ -91,3 +91,6 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 ## F5 firmado y F6 en la lista de formularios (03-dic-2026)
 - F5: se insertaron las 3 páginas escaneadas de la declaración jurada firmada ante notario (02-dic-2026, 17:00 h); el borrador editable quedó marcado como eliminado (control de cambios). Original en `formularios/F5_Declaracion_jurada_firmada_notario.pdf`.
 - Sección 11: agregada la viñeta "F6 – Modelo de Orden de Compra". Índice calculado sobre la versión con cambios aceptados.
+
+## Anexos del F4 (03-dic-2026)
+- Copias simples del NIT (representación gráfica), de la Tarjeta de IVA y del DUI de la Representante Legal insertadas después del F4, una por página (control de cambios). Originales en `formularios/anexos-F4/`.
