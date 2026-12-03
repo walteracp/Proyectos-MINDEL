@@ -78,3 +78,7 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 
 ## Flujo y plano de distribución del Módulo 1 en la propuesta (02-dic-2026)
 - Figura 8 (flujo de proceso) y Figura 9 (plano de distribución) en la sección 2.1, después de la Figura 7; las figuras del Módulo 2 pasan a ser 10–16 en la propuesta (en el documento de distribución siguen siendo 8–14).
+
+## Figuras uniformes por módulo en la propuesta (02-dic-2026)
+- Módulo 1: Figuras 1–7 (vistas y plano), 8 (flujo), 9 (distribución), 10 (tomacorrientes).
+- Módulo 2: Figuras 11–17 (vistas y plano), 18 (flujo), 19 (distribución), 20 (tomacorrientes: 5 circuitos 110 V, dedicado para liofilizadora, caja de piso para grageadora). En el documento de distribución, Módulo 2 = Figuras 8–17.
