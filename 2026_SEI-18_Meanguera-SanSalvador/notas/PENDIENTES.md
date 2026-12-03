@@ -82,3 +82,8 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 ## Figuras uniformes por módulo en la propuesta (02-dic-2026)
 - Módulo 1: Figuras 1–7 (vistas y plano), 8 (flujo), 9 (distribución), 10 (tomacorrientes).
 - Módulo 2: Figuras 11–17 (vistas y plano), 18 (flujo), 19 (distribución), 20 (tomacorrientes: 5 circuitos 110 V, dedicado para liofilizadora, caja de piso para grageadora). En el documento de distribución, Módulo 2 = Figuras 8–17.
+
+## F6 – Modelo de Orden de Compra (03-dic-2026)
+- Insertado entre F5 y F7 (control de cambios), con entrada en el índice. Página 1: imagen del modelo de MINDEL con los datos escritos encima (como en 2025); página 2: condiciones generales de MINDEL sin modificar.
+- Datos: fecha 03/12/2026, proceso SEI-18/2026-MINDEL, NUYAAK y NIT, Módulo 1 US$70,450.00, Módulo 2 US$15,800.00, total US$86,250.00 en letras, lugares de entrega, 60 días hábiles, anticipo 30 %. Número de orden y Administrador quedan en blanco (los llena el MINDEL).
+- [ ] Confirmar "FONDO GENERAL" como fuente de financiamiento (tomado de 2025; la convocatoria no lo indica).
