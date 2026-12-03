@@ -87,3 +87,7 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - Insertado entre F5 y F7 (control de cambios), con entrada en el índice. Página 1: imagen del modelo de MINDEL con los datos escritos encima (como en 2025); página 2: condiciones generales de MINDEL sin modificar.
 - Datos: fecha 03/12/2026, proceso SEI-18/2026-MINDEL, NUYAAK y NIT, Módulo 1 US$70,450.00, Módulo 2 US$15,800.00, total US$86,250.00 en letras, lugares de entrega, 60 días hábiles, anticipo 30 %. Número de orden y Administrador quedan en blanco (los llena el MINDEL).
 - [x] Fuente de financiamiento: FONDO GENERAL (confirmado por Walter).
+
+## F5 firmado y F6 en la lista de formularios (03-dic-2026)
+- F5: se insertaron las 3 páginas escaneadas de la declaración jurada firmada ante notario (02-dic-2026, 17:00 h); el borrador editable quedó marcado como eliminado (control de cambios). Original en `formularios/F5_Declaracion_jurada_firmada_notario.pdf`.
+- Sección 11: agregada la viñeta "F6 – Modelo de Orden de Compra". Índice calculado sobre la versión con cambios aceptados.
