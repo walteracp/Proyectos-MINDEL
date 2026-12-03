@@ -112,7 +112,7 @@ S1.push(
   table([3000, 6840], [
     ["Contenido", "Alcance"],
     ["Módulo 1 – Meanguera, Morazán Norte", "Distribución completa: características del inmueble, flujo de proceso adaptado, plano de distribución, flujograma operativo, espacios, pasillos e instalaciones requeridas."],
-    ["Módulo 2 – Edificio MINDEL, San Salvador", "Cuarto de exhibición (showroom) de 3.5 m²: espacio asignado, vistas 3D y plano con cotas, ubicación de los equipos y cadena de operación. Los puntos por confirmar están **resaltados en amarillo** con comentarios."],
+    ["Módulo 2 – Edificio MINDEL, San Salvador", "Cuarto de exhibición (showroom) de 3.5 m²: espacio asignado, vistas 3D y plano con cotas, ubicación de los equipos, cadena de operación y adecuaciones a cargo del MINDEL."],
   ], { header: true }),
 );
 
@@ -343,22 +343,21 @@ const M2EQ = [
   ["6", "Máquina de chocolate caliente 10 L", "R6 (M2)", "Sobremesa", "Parte inferior de la Mesa 2 (se guarda cuando no está en uso)"],
   ["8", "Liofilizadora 2.7–4.5 kg", "R8 (M2)", "0.44 × 0.55 × 0.68 m", "Mesa 2, Pared 2; circuito 110 V dedicado"],
 ];
-const M2_TEMP = "El plano y las vistas 3D muestran una \"temperadora\" en la Mesa 2, pero la oferta del Módulo 2 no incluye temperadora: tiene derretidora (renglón 2) y máquina de chocolate caliente (renglón 6). Aquí se asumió que es la derretidora; confirmar y, si hace falta, corregir la leyenda del plano.";
-const M2_MOB = "Las mesas, el lavadero y los gabinetes aparecen en las figuras, pero no están entre los 8 renglones ofertados del Módulo 2. Confirmar si los aporta el MINDEL (igual que las paredes de vidrio, el agua y la electricidad).";
 const S5 = [
   H1("3. MÓDULO 2: EDIFICIO MINDEL, SAN SALVADOR"),
-  P("El Módulo 2 es un **cuarto de exhibición (showroom) de chocolate** en el edificio del MINDEL (10a. Avenida Sur y Calle México, Barrio San Jacinto, San Salvador Centro). Dos de sus paredes son de vidrio tipo mostrador, de modo que el público observa el proceso sin ingresar al espacio cerrado y climatizado (Figuras 8 a 14). Todas las medidas son estimadas y se confirmarán en terreno antes de la instalación."),
+  P("El Módulo 2 es un **cuarto de exhibición (showroom) de chocolate** en el segundo nivel del edificio del MINDEL (10a. Avenida Sur y Calle México, Barrio San Jacinto, San Salvador Centro). Dos de sus paredes son de vidrio tipo mostrador, de modo que el público observa el proceso sin ingresar al espacio cerrado y climatizado (Figuras 8 a 14). Todas las medidas son estimadas y se confirmarán en terreno antes de la instalación."),
   H2("3.1 Espacio asignado"),
   table([3600, 6240], [
     ["Dato", "Información"],
-    [cell("Ubicación dentro del edificio", 3600), pcell("[COMPLETAR: nivel o sala del edificio MINDEL]", "Solicitar al Administrador de Contrato el nivel o la sala exacta del cuarto de exhibición dentro del edificio.", 6240)],
+    ["Ubicación dentro del edificio", "Segundo nivel del edificio del MINDEL."],
     ["Dimensiones", "Interior 1.40 × 2.50 m; exterior 1.65 × 2.75 m; altura estimada 2.50 m."],
     ["Área disponible", "3.5 m²."],
     ["Paredes", "Paredes 1 y 4: vidrio tipo mostrador (0.10 m) con marcos de acero rojo. Paredes 2 y 3: concreto (0.15 m)."],
     ["Puerta", "P1 de 0.90 × 2.10 m en la Pared 3; abre hacia afuera. Sin ventanas: la iluminación y la vista al público entran por las paredes de vidrio."],
     ["Tomacorrientes y tablero", "A cargo del MINDEL: tablero específico para el espacio y distribución de 110 V y 220 V, instalados antes de la llegada de los equipos. La liofilizadora requiere circuito 110 V dedicado."],
     ["Agua y drenaje", "Lavadero de 0.50 × 0.50 m con grifo cuello de ganso en la esquina de las Paredes 1 y 2. El suministro de agua fría y caliente y el drenaje corresponden al MINDEL."],
-    [cell("Mobiliario", 3600), new TableCell({ children: [new Paragraph({ children: [...runs("Mesa 1 (Pared 1): 0.90 × 0.50 m. Mesa 2 (Pared 2): 2.00 × 0.50 m. Ambas de acero inoxidable con cubierta de granito, altura 0.90 m. Gabinetes de madera sin puertas en la Pared 2: 2.50 × 0.30 m, de 2.10 a 2.50 m de altura, pegados al techo, en 2 niveles de 0.20 m con 6 módulos. ", { size: 18 }), ...pendRun("Responsable del mobiliario por confirmar.", M2_MOB)], spacing: { after: 30 } })], width: { size: 6240, type: WidthType.DXA }, margins: { top: 60, bottom: 60, left: 100, right: 100 } })],
+    [cell("Mobiliario", 3600), new TableCell({ children: [new Paragraph({ children: [...runs("Mesa 1 (Pared 1): 0.90 × 0.50 m. Mesa 2 (Pared 2): 2.00 × 0.50 m. Ambas de acero inoxidable con cubierta de granito, altura 0.90 m. Gabinetes de madera sin puertas en la Pared 2: 2.50 × 0.30 m, de 2.10 a 2.50 m de altura, pegados al techo, en 2 niveles de 0.20 m con 6 módulos. ", { size: 18 }), ...runs("El mobiliario lo aporta el MINDEL.", { size: 18 })], spacing: { after: 30 } })], width: { size: 6240, type: WidthType.DXA }, margins: { top: 60, bottom: 60, left: 100, right: 100 } })],
+    ["Adecuaciones a cargo del MINDEL", "Paredes, mobiliario (mesas, lavadero y gabinetes), drenaje, distribución eléctrica y climatización con aire acondicionado. NUYAAK suministra e instala únicamente los equipos indicados en la convocatoria oficial."],
     ["Atención al público", "A través de las paredes de vidrio (Paredes 1 y 4); el público no ingresa al cuarto. Pasillo interior de 0.90 m frente a las mesas para el operador."],
   ], { header: true }),
   H2("3.2 Vistas y plano del cuarto de exhibición"),
@@ -374,7 +373,6 @@ const S5 = [
     ["N°", "Equipo", "Renglón", "Formato / huella", "Ubicación (Figuras 13 y 14)"],
     ...M2EQ.map((r) => [{ c: r[0], o: { align: AlignmentType.CENTER } }, r[1], { c: r[2], o: { align: AlignmentType.CENTER } }, r[3], r[4]]),
   ], { header: true, size: 18 }),
-  pend("En el plano, la derretidora (2) aparece rotulada como \"temperadora\".", M2_TEMP),
   P("La selladora (3), la etiquetadora (5) y la máquina de chocolate caliente (6) se guardan en la parte inferior de la Mesa 2 y se sacan para usarlas; por eso no aparecen en las figuras."),
   H2("3.4 Cadena de operación"),
   N("**Almacenamiento en frío (7):** recepción de chocolate, licor e insumos y conservación en la cámara de frío, en el extremo de la Mesa 2 junto a la puerta P1.", "m2"),
