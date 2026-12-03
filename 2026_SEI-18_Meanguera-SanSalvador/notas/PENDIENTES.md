@@ -75,3 +75,6 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - 5.1: NUYAAK solo identifica los circuitos/tomacorrientes requeridos y hace la acomodación eléctrica sencilla (clavija al tomacorriente); exclusión de cableado, tablero y distribución, salvo la instalación eléctrica del A/C que exige la convocatoria (comentario en Word).
 - 6.4 nota 8, 9.1 (infraestructura a cargo del MINDEL; atrasos por infraestructura), 9.2 (pago complementario y costos financieros), 10.2 (plazo condicionado), F2 (energía) y cronograma (Fase 3; eventos fuera de control).
 - [ ] Revisar y aceptar los cambios en Word antes de exportar el PDF final.
+
+## Flujo y plano de distribución del Módulo 1 en la propuesta (02-dic-2026)
+- Figura 8 (flujo de proceso) y Figura 9 (plano de distribución) en la sección 2.1, después de la Figura 7; las figuras del Módulo 2 pasan a ser 10–16 en la propuesta (en el documento de distribución siguen siendo 8–14).
