@@ -94,3 +94,10 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 
 ## Anexos del F4 (03-dic-2026)
 - Copias simples del NIT (representación gráfica), de la Tarjeta de IVA y del DUI de la Representante Legal insertadas después del F4, una por página (control de cambios). Originales en `formularios/anexos-F4/`.
+
+## Revisión de requisitos de la convocatoria (03-dic-2026)
+- F1: enmiendas = "Ninguna" (confirmado por Walter).
+- Certificado y Tarjeta MYPE (CONAMYPE) insertados después de las copias del F4; citados en 9.2 y en la lista de la sección 11.
+- Certificados de experiencia de Rosa Lilian Deras: no se adjuntan; se proporcionarán si MINDEL los solicita.
+- Garantía de equipos: se mantiene en 1 año (mínimo requerido), por decisión de Walter.
+- [ ] Fuera del Word: RUPES al 100 % en COMPRASAL; firmas y sellos de F1, F2, F3, F4, F7 y Anexo 1; carga en PDF antes de las 10:00 a.m. del 3-dic.
