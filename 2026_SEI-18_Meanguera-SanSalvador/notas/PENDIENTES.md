@@ -62,3 +62,11 @@ Fecha límite: **jueves 3 de diciembre de 2026, 10:00 a.m., en COMPRASAL.** Todo
 - [ ] Hora y día: se llenan al firmar ante notario (antes del jueves 3-dic, 7:30 a.m.).
 - [ ] Confirmar edad de la Representante Legal (31 en dic-2025; quedó "treinta y dos", resaltado).
 - [ ] Confirmar notaria y que no haya modificaciones del pacto social o nueva credencial.
+
+## Figuras del Módulo 2 (02-dic-2026)
+- Figuras 8 a 14 (vistas 3D y plano del showroom) insertadas en la propuesta (sección 2.2, con control de cambios) y en el documento de distribución (sección 3, ya no es borrador). Archivos en `planos-y-3d/modulo2/` (los `_original.png` traen el pie con la numeración original 1–6).
+- [ ] "Temperadora" en el plano vs. oferta (derretidora R2 / máquina de chocolate caliente R6).
+- [ ] ¿Quién aporta mesas, lavadero y gabinetes del Módulo 2? (no están en los 8 renglones).
+- [x] Altura: resuelto; los gabinetes van pegados al techo (2.10–2.50 m, 2 niveles de 0.20 m).
+- [x] Selladora (3), etiquetadora (5) y máquina de chocolate caliente (6): se guardan en la parte inferior de la Mesa 2.
+- [ ] Nivel o sala del showroom dentro del edificio MINDEL.

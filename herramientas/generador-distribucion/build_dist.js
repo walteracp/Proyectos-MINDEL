@@ -67,7 +67,7 @@ function fig(k, num, desc, maxW, maxH) {
     new Paragraph({ children: [new TextRun({ text: `Figura ${num}. `, bold: true, size: 19 }), new TextRun({ text: desc, italics: true, size: 19 })], alignment: AlignmentType.CENTER, spacing: { after: 160 } }),
   ];
 }
-// comentarios (borrador del Módulo 2)
+// comentarios (puntos por confirmar)
 const COMMENTS = []; let cid = 0;
 const SCOPE_ID = cid++;
 COMMENTS.push({ id: SCOPE_ID, author: "Claude (revisión NUYAAK)", initials: "CL", date: new Date("2026-12-02T09:00:00Z"), children: [new Paragraph({ children: [new TextRun("Confirmar el alcance con el MINDEL: las Especificaciones Técnicas piden al proveedor la verificación y acomodación del requerimiento de energía según cada equipo, y la propuesta técnica (sección 5 y precios) lo incluye. Este párrafo deja al MINDEL la adecuación del inmueble (acometidas, circuitos, red de agua) y a NUYAAK la verificación, acomodación e instalación de los equipos. Ajustar si el MINDEL indica otra división.")] })] });
@@ -112,7 +112,7 @@ S1.push(
   table([3000, 6840], [
     ["Contenido", "Alcance"],
     ["Módulo 1 – Meanguera, Morazán Norte", "Distribución completa: características del inmueble, flujo de proceso adaptado, plano de distribución, flujograma operativo, espacios, pasillos e instalaciones requeridas."],
-    ["Módulo 2 – Edificio MINDEL, San Salvador", "Borrador: cadena de operación, equipos y espacios mínimos recomendados. Los datos del espacio asignado están **resaltados en amarillo** y con comentarios, pendientes de información del MINDEL."],
+    ["Módulo 2 – Edificio MINDEL, San Salvador", "Cuarto de exhibición (showroom) de 3.5 m²: espacio asignado, vistas 3D y plano con cotas, ubicación de los equipos y cadena de operación. Los puntos por confirmar están **resaltados en amarillo** con comentarios."],
   ], { header: true }),
 );
 
@@ -332,56 +332,62 @@ const S4c = [
   B("La ubicación final de cada equipo se confirmará con el Administrador de Contrato al inicio de la instalación."),
 ];
 
-// ---------- 3. Módulo 2 (borrador) ----------
+// ---------- 3. Módulo 2 (cuarto de exhibición) ----------
 const M2EQ = [
-  ["1", "Grageadora 2–5 kg", "R1 (M2)", "Sobremesa, tambor de 300 mm", "Mesa de trabajo"],
-  ["2", "Derretidora 10–12 kg", "R2 (M2)", "Sobremesa, 0.47 × 0.36 m", "Mesa de trabajo"],
-  ["3", "Selladora continua de bandas", "R3 (M2)", "Sobremesa", "Mesa de empaque"],
-  ["4", "Refinadora 3–4.5 kg, rodillos de granito", "R4 (M2)", "Sobremesa", "Mesa de trabajo"],
-  ["5", "Etiquetadora térmica", "R5 (M2)", "Sobremesa", "Mesa de empaque"],
-  ["6", "Máquina de chocolate caliente 10 L", "R6 (M2)", "Sobremesa", "Área de exhibición y degustación"],
-  ["7", "Cámara de frío 7 pies³ (vitrina)", "R7 (M2)", "De piso", "Área de exhibición"],
-  ["8", "Liofilizadora 2.7–4.5 kg", "R8 (M2)", "0.44 × 0.55 × 0.68 m", "Mesa o base firme, circuito 110 V dedicado"],
+  ["1", "Grageadora 2–5 kg", "R1 (M2)", "Sobremesa, tambor de 300 mm", "Mesa 1, Pared 1 (vidrio)"],
+  ["2", "Derretidora 10–12 kg", "R2 (M2)", "Sobremesa, 0.47 × 0.36 m", "Mesa 2, Pared 2"],
+  ["4", "Refinadora (melanger) ABI 10, rodillos de granito", "R4 (M2)", "Sobremesa", "Mesa 2, Pared 2"],
+  ["7", "Cámara de frío 7 pies³ (vitrina)", "R7 (M2)", "Vitrina refrigerada", "Mesa 2, extremo junto a la puerta P1"],
+  ["3", "Selladora continua de bandas", "R3 (M2)", "Sobremesa", "Parte inferior de la Mesa 2 (se guarda cuando no está en uso)"],
+  ["5", "Etiquetadora térmica", "R5 (M2)", "Sobremesa", "Parte inferior de la Mesa 2 (se guarda cuando no está en uso)"],
+  ["6", "Máquina de chocolate caliente 10 L", "R6 (M2)", "Sobremesa", "Parte inferior de la Mesa 2 (se guarda cuando no está en uso)"],
+  ["8", "Liofilizadora 2.7–4.5 kg", "R8 (M2)", "0.44 × 0.55 × 0.68 m", "Mesa 2, Pared 2; circuito 110 V dedicado"],
 ];
+const M2_TEMP = "El plano y las vistas 3D muestran una \"temperadora\" en la Mesa 2, pero la oferta del Módulo 2 no incluye temperadora: tiene derretidora (renglón 2) y máquina de chocolate caliente (renglón 6). Aquí se asumió que es la derretidora; confirmar y, si hace falta, corregir la leyenda del plano.";
+const M2_MOB = "Las mesas, el lavadero y los gabinetes aparecen en las figuras, pero no están entre los 8 renglones ofertados del Módulo 2. Confirmar si los aporta el MINDEL (igual que las paredes de vidrio, el agua y la electricidad).";
 const S5 = [
-  H1("3. MÓDULO 2: EDIFICIO MINDEL, SAN SALVADOR (BORRADOR)"),
-  P("**Estado:** borrador. La distribución del Módulo 2 se completará cuando el MINDEL confirme el espacio asignado en su edificio (10a. Avenida Sur y Calle México, Barrio San Jacinto, San Salvador Centro). Los datos pendientes están **resaltados en amarillo** y tienen un comentario que indica qué información falta."),
+  H1("3. MÓDULO 2: EDIFICIO MINDEL, SAN SALVADOR"),
+  P("El Módulo 2 es un **cuarto de exhibición (showroom) de chocolate** en el edificio del MINDEL (10a. Avenida Sur y Calle México, Barrio San Jacinto, San Salvador Centro). Dos de sus paredes son de vidrio tipo mostrador, de modo que el público observa el proceso sin ingresar al espacio cerrado y climatizado (Figuras 8 a 14). Todas las medidas son estimadas y se confirmarán en terreno antes de la instalación."),
   H2("3.1 Espacio asignado"),
   table([3600, 6240], [
     ["Dato", "Información"],
-    [cell("Ubicación dentro del edificio", 3600), pcell("[COMPLETAR: nivel, sala o área asignada]", "Solicitar al Administrador de Contrato la ubicación exacta del espacio del Módulo 2 dentro del edificio MINDEL.", 6240)],
-    [cell("Dimensiones interiores (largo × ancho × alto)", 3600), pcell("[COMPLETAR: medidas en metros]", "Medir el espacio o pedir el plano al MINDEL. Con estas medidas se dibuja el plano de distribución del Módulo 2.", 6240)],
-    [cell("Área disponible (m²)", 3600), pcell("[COMPLETAR]", "Comparar con el área mínima recomendada de la sección 3.4 (15 m²).", 6240)],
-    [cell("Puertas y ventanas", 3600), pcell("[COMPLETAR: cantidad, medidas y ubicación]", "Necesario para definir el ingreso de insumos, la circulación del público y la ubicación de la vitrina.", 6240)],
-    [cell("Tomacorrientes y tablero", 3600), pcell("[COMPLETAR: cantidad, voltaje y capacidad]", "Verificar que haya circuito 110 V dedicado para la liofilizadora y tomacorrientes para los demás equipos.", 6240)],
-    [cell("Agua y drenaje", 3600), pcell("[COMPLETAR: existe / no existe]", "La convocatoria no incluye lavamanos ni fregadero para el Módulo 2; confirmar si el espacio cuenta con un punto de lavado.", 6240)],
-    [cell("Mesas o mesones de trabajo", 3600), pcell("[COMPLETAR: existentes / a cargo de quién]", "Todos los equipos del Módulo 2 son de sobremesa y la convocatoria no incluye mesas para este módulo. Confirmar con el MINDEL qué superficie de trabajo habrá.", 6240)],
-    [cell("Área de atención al público o eventos", 3600), pcell("[COMPLETAR]", "Indicar si el módulo tendrá ventanilla, mesa de degustación o área de eventos promocionales.", 6240)],
+    [cell("Ubicación dentro del edificio", 3600), pcell("[COMPLETAR: nivel o sala del edificio MINDEL]", "Solicitar al Administrador de Contrato el nivel o la sala exacta del cuarto de exhibición dentro del edificio.", 6240)],
+    ["Dimensiones", "Interior 1.40 × 2.50 m; exterior 1.65 × 2.75 m; altura estimada 2.50 m."],
+    ["Área disponible", "3.5 m²."],
+    ["Paredes", "Paredes 1 y 4: vidrio tipo mostrador (0.10 m) con marcos de acero rojo. Paredes 2 y 3: concreto (0.15 m)."],
+    ["Puerta", "P1 de 0.90 × 2.10 m en la Pared 3; abre hacia afuera. Sin ventanas: la iluminación y la vista al público entran por las paredes de vidrio."],
+    ["Tomacorrientes y tablero", "A cargo del MINDEL: tablero específico para el espacio y distribución de 110 V y 220 V, instalados antes de la llegada de los equipos. La liofilizadora requiere circuito 110 V dedicado."],
+    ["Agua y drenaje", "Lavadero de 0.50 × 0.50 m con grifo cuello de ganso en la esquina de las Paredes 1 y 2. El suministro de agua fría y caliente y el drenaje corresponden al MINDEL."],
+    [cell("Mobiliario", 3600), new TableCell({ children: [new Paragraph({ children: [...runs("Mesa 1 (Pared 1): 0.90 × 0.50 m. Mesa 2 (Pared 2): 2.00 × 0.50 m. Ambas de acero inoxidable con cubierta de granito, altura 0.90 m. Gabinetes de madera sin puertas en la Pared 2: 2.50 × 0.30 m, de 2.10 a 2.50 m de altura, pegados al techo, en 2 niveles de 0.20 m con 6 módulos. ", { size: 18 }), ...pendRun("Responsable del mobiliario por confirmar.", M2_MOB)], spacing: { after: 30 } })], width: { size: 6240, type: WidthType.DXA }, margins: { top: 60, bottom: 60, left: 100, right: 100 } })],
+    ["Atención al público", "A través de las paredes de vidrio (Paredes 1 y 4); el público no ingresa al cuarto. Pasillo interior de 0.90 m frente a las mesas para el operador."],
   ], { header: true }),
-  H2("3.2 Equipos del Módulo 2"),
-  table([500, 3300, 1100, 2600, 2340], [
-    ["N°", "Equipo", "Renglón", "Formato / huella", "Ubicación sugerida"],
+  H2("3.2 Vistas y plano del cuarto de exhibición"),
+  ...fig("m2_fig1_planta3d", 8, "Vista superior en 3D del Módulo 2 con corte horizontal a 1.30 m: mesas de acero inoxidable con cubierta de granito, lavadero, equipos y puerta P1.", 560, 400),
+  ...fig("m2_fig2_corte_suroeste", 9, "Corte en 3D sin techo del Módulo 2, vista desde las Paredes 4 (vidrio) y 3 (puerta P1): pasillo de 0.90 m, Mesa 2 con equipos y gabinetes de madera.", 560, 400),
+  ...fig("m2_fig3_corte_noroeste", 10, "Corte en 3D sin techo del Módulo 2, vista desde las Paredes 1 y 4 (vidrio tipo mostrador), como la ve el público: Mesa 1 con grageadora, lavadero en la esquina, Mesa 2 con equipos y gabinetes.", 560, 400),
+  ...fig("m2_fig4_vista_interior", 11, "Vista interior del Módulo 2 desde la puerta P1 hacia la Pared 1: pasillo de 0.90 m, Mesa 1 con grageadora, Mesa 2 con melanger, derretidora, liofilizadora y cámara de frío, gabinetes de madera sin puertas y paredes de vidrio.", 560, 400),
+  ...fig("m2_fig5_exterior", 12, "Vista exterior del Módulo 2: paredes de vidrio tipo mostrador con marcos de acero rojo, paredes de concreto y puerta P1 de acero rojo. Persona de referencia (1.60 m) junto a la puerta P1 de la Pared 3.", 560, 400),
+  ...fig("m2_fig6_vista_aerea", 13, "Vista aérea minimalista en planta del Módulo 2 (sin techo): paredes de vidrio con marco rojo, paredes de concreto, puerta P1 que abre hacia afuera, mesas, lavadero y equipos. Cotas en metros.", 560, 400),
+  ...fig("m2_plano", 14, "Plano del Módulo 2 – Showroom de chocolate (edificio MINDEL, San Salvador): paredes desplegadas (abatidas) desde la base, puerta P1, mesas, lavadero, equipos y gabinetes, con cotas en metros. Todas las medidas son estimadas y se confirmarán en terreno antes de la instalación.", 520, 690),
+  H2("3.3 Equipos del Módulo 2 y su ubicación"),
+  table([500, 3300, 1100, 2400, 2540], [
+    ["N°", "Equipo", "Renglón", "Formato / huella", "Ubicación (Figuras 13 y 14)"],
     ...M2EQ.map((r) => [{ c: r[0], o: { align: AlignmentType.CENTER } }, r[1], { c: r[2], o: { align: AlignmentType.CENTER } }, r[3], r[4]]),
   ], { header: true, size: 18 }),
-  H2("3.3 Cadena de operación propuesta"),
-  N("**Almacenamiento en frío (7):** recepción de chocolate, licor e insumos y conservación en la cámara de frío.", "m2"),
-  N("**Derretido y refinado (2, 4):** fundido del chocolate y refinado en lotes de 3 a 4.5 kg con rodillos de granito.", "m2"),
-  N("**Liofilizado (8):** deshidratación de frutas locales para inclusiones, snacks y recubrimientos.", "m2"),
-  N("**Grageado (1):** recubrimiento de nibs, frutos secos o frutas liofilizadas con chocolate.", "m2"),
+  pend("En el plano, la derretidora (2) aparece rotulada como \"temperadora\".", M2_TEMP),
+  P("La selladora (3), la etiquetadora (5) y la máquina de chocolate caliente (6) se guardan en la parte inferior de la Mesa 2 y se sacan para usarlas; por eso no aparecen en las figuras."),
+  H2("3.4 Cadena de operación"),
+  N("**Almacenamiento en frío (7):** recepción de chocolate, licor e insumos y conservación en la cámara de frío, en el extremo de la Mesa 2 junto a la puerta P1.", "m2"),
+  N("**Derretido y refinado (2, 4):** fundido del chocolate y refinado en lotes de 3 a 4.5 kg con rodillos de granito, en la Mesa 2.", "m2"),
+  N("**Liofilizado (8):** deshidratación de frutas locales para inclusiones, snacks y recubrimientos, en la Mesa 2.", "m2"),
+  N("**Grageado (1):** recubrimiento de nibs, frutos secos o frutas liofilizadas con chocolate, en la Mesa 1, frente al vidrio de la Pared 1.", "m2"),
   N("**Sellado y etiquetado (3, 5):** empaque de los productos con lote y fecha.", "m2"),
   N("**Exhibición, degustación y bebidas (6, 7):** vitrina refrigerada y chocolate caliente para eventos y promoción institucional.", "m2"),
-  H2("3.4 Espacios mínimos recomendados"),
-  P("Con base en una distribución de referencia de un módulo de chocolate de equipamiento similar, se recomienda un espacio de **al menos 15 m²** (por ejemplo, 4.80 × 3.20 m), con los equipos en el perímetro y un área libre central de trabajo de 4.00 × 2.00 m para dos personas:"),
-  table([4000, 2400, 3440], [
-    ["Área", "Medida aproximada", "Equipos"],
-    ["Procesamiento (derretido, refinado, grageado)", "2.50 × 0.70 m de mesón", "2, 4, 1"],
-    ["Liofilizado", "0.70 × 0.70 m", "8"],
-    ["Empaque (sellado y etiquetado)", "1.50 × 0.70 m de mesón", "3, 5"],
-    ["Refrigeración y exhibición", "1.00 × 1.00 m", "7"],
-    ["Degustación y bebidas", "1.50 × 1.50 m", "6"],
-    ["Área libre de trabajo", "4.00 × 2.00 m", "—"],
-  ], { header: true, size: 18 }),
-  pend("[COMPLETAR: plano de distribución del Módulo 2 sobre las medidas reales del espacio, con la misma simbología de la Figura 5.]", "Cuando el MINDEL entregue las medidas y el plano del espacio, se dibuja el plano de distribución del Módulo 2 y se inserta aquí como Figura 6."),
+  H2("3.5 Observaciones del espacio"),
+  B("El cuarto de 3.5 m² funciona como línea de demostración para un operador: los equipos quedan en el perímetro, sobre las dos mesas, y el pasillo de 0.90 m queda libre frente a ellas."),
+  B("La Mesa 2 (2.00 m) concentra melanger, derretidora, liofilizadora y cámara de frío, y guarda en su parte inferior la selladora, la etiquetadora y la máquina de chocolate caliente; su ocupación se confirmará con las medidas finales de cada equipo al instalar."),
+  B("**Altura libre sobre la Mesa 2:** los gabinetes van pegados al techo, de 2.10 a 2.50 m, así que sobre la Mesa 2 (0.90 m) quedan 1.20 m libres; la liofilizadora (0.68 m), el equipo más alto, llega a 1.58 m sin interferencia."),
+  B("La puerta P1 abre hacia afuera, lo que evita que su giro ocupe el pasillo interior."),
 ];
 
 // ---------- 4. Conclusión ----------
@@ -390,7 +396,7 @@ S5.push(
   B(`Los 22 renglones del Módulo 1 caben en el inmueble de Meanguera con un **${Math.round(100 * (STATS.ocup_A + STATS.ocup_B) / 28)}% de ocupación** del área interior, pasillos de 0.83 a 1.30 m y un paso entre zonas de 1.50 m.`),
   B("El flujo integrado de cacao a chocolate se adaptó a los equipos de la convocatoria: tronco común, tres líneas de producto (chocolate, manteca y cocoa en polvo) y empaque y despacho comunes, con entrada por P1 y salida por P3."),
   B("La separación en Zona A y Zona B aprovecha el muro interior para aislar las operaciones con polvo de las de chocolate y manteca."),
-  B("La distribución del Módulo 2 queda en borrador hasta contar con la información del espacio asignado en el edificio MINDEL."),
+  B("El Módulo 2 se organiza como cuarto de exhibición de 3.5 m² con paredes de vidrio tipo mostrador (Figuras 8 a 14): la Mesa 1 con la grageadora frente al público, la Mesa 2 con los equipos de proceso y un pasillo interior de 0.90 m."),
 );
 
 // =====================================================================
