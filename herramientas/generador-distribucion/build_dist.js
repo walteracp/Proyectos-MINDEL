@@ -338,11 +338,12 @@ const M2EQ = [
   ["2", "Derretidora 10–12 kg", "R2 (M2)", "Sobremesa, 0.47 × 0.36 m", "Mesa 2, Pared 2"],
   ["4", "Refinadora (melanger) ABI 10, rodillos de granito", "R4 (M2)", "Sobremesa", "Mesa 2, Pared 2"],
   ["7", "Cámara de frío 7 pies³ (vitrina)", "R7 (M2)", "Vitrina refrigerada", "Mesa 2, extremo junto a la puerta P1"],
+  ["3", "Selladora continua de bandas", "R3 (M2)", "Sobremesa", "Parte inferior de la Mesa 2 (se guarda cuando no está en uso)"],
+  ["5", "Etiquetadora térmica", "R5 (M2)", "Sobremesa", "Parte inferior de la Mesa 2 (se guarda cuando no está en uso)"],
+  ["6", "Máquina de chocolate caliente 10 L", "R6 (M2)", "Sobremesa", "Parte inferior de la Mesa 2 (se guarda cuando no está en uso)"],
   ["8", "Liofilizadora 2.7–4.5 kg", "R8 (M2)", "0.44 × 0.55 × 0.68 m", "Mesa 2, Pared 2; circuito 110 V dedicado"],
 ];
 const M2_TEMP = "El plano y las vistas 3D muestran una \"temperadora\" en la Mesa 2, pero la oferta del Módulo 2 no incluye temperadora: tiene derretidora (renglón 2) y máquina de chocolate caliente (renglón 6). Aquí se asumió que es la derretidora; confirmar y, si hace falta, corregir la leyenda del plano.";
-const M2_SINPOS = "Estos equipos no aparecen en el plano ni en las vistas 3D. Confirmar si se colocan en la Mesa 1, en la Mesa 2 o en los gabinetes cuando no estén en uso.";
-const M2_ALTURA = "Posible interferencia: la Mesa 2 mide 0.90 m de alto y los gabinetes de la Pared 2 empiezan a 1.40 m, lo que deja 0.50 m libres. La liofilizadora mide 0.68 m de alto, así que llegaría a 1.58 m y chocaría con los gabinetes si queda debajo de ellos. Mover la liofilizadora a un tramo sin gabinete, subir los gabinetes o colocarla sobre una base más baja.";
 const M2_MOB = "Las mesas, el lavadero y los gabinetes aparecen en las figuras, pero no están entre los 8 renglones ofertados del Módulo 2. Confirmar si los aporta el MINDEL (igual que las paredes de vidrio, el agua y la electricidad).";
 const S5 = [
   H1("3. MÓDULO 2: EDIFICIO MINDEL, SAN SALVADOR"),
@@ -357,7 +358,7 @@ const S5 = [
     ["Puerta", "P1 de 0.90 × 2.10 m en la Pared 3; abre hacia afuera. Sin ventanas: la iluminación y la vista al público entran por las paredes de vidrio."],
     ["Tomacorrientes y tablero", "A cargo del MINDEL: tablero específico para el espacio y distribución de 110 V y 220 V, instalados antes de la llegada de los equipos. La liofilizadora requiere circuito 110 V dedicado."],
     ["Agua y drenaje", "Lavadero de 0.50 × 0.50 m con grifo cuello de ganso en la esquina de las Paredes 1 y 2. El suministro de agua fría y caliente y el drenaje corresponden al MINDEL."],
-    [cell("Mobiliario", 3600), new TableCell({ children: [new Paragraph({ children: [...runs("Mesa 1 (Pared 1): 0.90 × 0.50 m. Mesa 2 (Pared 2): 2.00 × 0.50 m. Ambas de acero inoxidable con cubierta de granito, altura 0.90 m. Gabinetes de madera sin puertas sobre la Mesa 2: 2.50 × 0.30 m, de 1.40 a 2.30 m de altura, 2 niveles × 6 módulos. ", { size: 18 }), ...pendRun("Responsable del mobiliario por confirmar.", M2_MOB)], spacing: { after: 30 } })], width: { size: 6240, type: WidthType.DXA }, margins: { top: 60, bottom: 60, left: 100, right: 100 } })],
+    [cell("Mobiliario", 3600), new TableCell({ children: [new Paragraph({ children: [...runs("Mesa 1 (Pared 1): 0.90 × 0.50 m. Mesa 2 (Pared 2): 2.00 × 0.50 m. Ambas de acero inoxidable con cubierta de granito, altura 0.90 m. Gabinetes de madera sin puertas en la Pared 2: 2.50 × 0.30 m, de 2.10 a 2.50 m de altura, pegados al techo, en 2 niveles de 0.20 m con 6 módulos. ", { size: 18 }), ...pendRun("Responsable del mobiliario por confirmar.", M2_MOB)], spacing: { after: 30 } })], width: { size: 6240, type: WidthType.DXA }, margins: { top: 60, bottom: 60, left: 100, right: 100 } })],
     ["Atención al público", "A través de las paredes de vidrio (Paredes 1 y 4); el público no ingresa al cuarto. Pasillo interior de 0.90 m frente a las mesas para el operador."],
   ], { header: true }),
   H2("3.2 Vistas y plano del cuarto de exhibición"),
@@ -374,7 +375,7 @@ const S5 = [
     ...M2EQ.map((r) => [{ c: r[0], o: { align: AlignmentType.CENTER } }, r[1], { c: r[2], o: { align: AlignmentType.CENTER } }, r[3], r[4]]),
   ], { header: true, size: 18 }),
   pend("En el plano, la derretidora (2) aparece rotulada como \"temperadora\".", M2_TEMP),
-  pend("Selladora continua (3), etiquetadora térmica (5) y máquina de chocolate caliente 10 L (6): sin posición en el plano.", M2_SINPOS),
+  P("La selladora (3), la etiquetadora (5) y la máquina de chocolate caliente (6) se guardan en la parte inferior de la Mesa 2 y se sacan para usarlas; por eso no aparecen en las figuras."),
   H2("3.4 Cadena de operación"),
   N("**Almacenamiento en frío (7):** recepción de chocolate, licor e insumos y conservación en la cámara de frío, en el extremo de la Mesa 2 junto a la puerta P1.", "m2"),
   N("**Derretido y refinado (2, 4):** fundido del chocolate y refinado en lotes de 3 a 4.5 kg con rodillos de granito, en la Mesa 2.", "m2"),
@@ -384,8 +385,8 @@ const S5 = [
   N("**Exhibición, degustación y bebidas (6, 7):** vitrina refrigerada y chocolate caliente para eventos y promoción institucional.", "m2"),
   H2("3.5 Observaciones del espacio"),
   B("El cuarto de 3.5 m² funciona como línea de demostración para un operador: los equipos quedan en el perímetro, sobre las dos mesas, y el pasillo de 0.90 m queda libre frente a ellas."),
-  B("La Mesa 2 (2.00 m) concentra melanger, derretidora, liofilizadora y cámara de frío; su ocupación se confirmará con las medidas finales de cada equipo al instalar."),
-  new Paragraph({ children: [...runs("**Altura bajo los gabinetes:** "), ...pendRun("la liofilizadora (0.68 m) sobre la Mesa 2 (0.90 m) llega a 1.58 m, por encima del inicio de los gabinetes (1.40 m).", M2_ALTURA)], numbering: { reference: "bul", level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80, line: 276 } }),
+  B("La Mesa 2 (2.00 m) concentra melanger, derretidora, liofilizadora y cámara de frío, y guarda en su parte inferior la selladora, la etiquetadora y la máquina de chocolate caliente; su ocupación se confirmará con las medidas finales de cada equipo al instalar."),
+  B("**Altura libre sobre la Mesa 2:** los gabinetes van pegados al techo, de 2.10 a 2.50 m, así que sobre la Mesa 2 (0.90 m) quedan 1.20 m libres; la liofilizadora (0.68 m), el equipo más alto, llega a 1.58 m sin interferencia."),
   B("La puerta P1 abre hacia afuera, lo que evita que su giro ocupe el pasillo interior."),
 ];
 
